@@ -9,7 +9,9 @@
   const TESTISH = /(?:^|\/)(?:tests?|__tests__|fixtures?|evals?)\/|\.(?:test|spec)\.\w+$/;
 
   // files that a script pulls in from its own folder: a wrong path there stops the script at once
+  const BUNDLE = /__webpack_require__|__commonJS|__toESM|\bfunction\s*\(\s*module\s*,\s*exports\s*,\s*require\s*\)/;
   function pulls(M, p) {
+    if (BUNDLE.test(M.files[p] || '')) return []; // packed into one file: its require is its own, so a name in it is not a file
     const t = M.files[p], out = [], here = dir(p); if (t == null) return out;
     const has = x => x != null && (M.names.has(x) || M.dirs.has(x)), L = t.split('\n'), add = (ref, i, ok, to) => { if (!out.some(o => o.ref === ref)) out.push({ ref, line: i + 1, ok, to }); };
     if (/\.(?:[cm]?[jt]sx?)$/.test(p)) {
@@ -100,7 +102,7 @@
     for (const p of M.names) if (M.files[p] == null && !parts.has(p) && !TESTISH.test(p) && /\.(?:mdx?|sh|ps1|py|[cm]?[jt]s|ya?ml|toml)$/.test(p) && M.skills.some(s => s.form === 'skill' && s.dir && p.startsWith(s.dir + '/'))) part(p, 'Other files', base(p), p).open.push({ what: 'Its contents', why: 'The file is there, but it was not read.' });
     for (const p of parts.values()) {
       const bad = p.checks.filter(c => !c.ok); p.broken = bad.filter(c => c.level === 'proven').length; p.look = bad.length - p.broken; p.proven = p.checks.length - bad.length;
-      if (p.group === 'Scripts') { if (!p.usedBy.length) p.note = 'No skill or hook here starts it by name. Another script may, or nobody does.'; p.open.push({ what: 'What it does when it runs', why: 'This page reads scripts. It never runs them.' }); }
+      if (p.group === 'Scripts') { if (!p.usedBy.length) p.note = 'No skill or hook here starts it by name. Another script may, or nobody does.'; if (BUNDLE.test(M.files[p.path] || '')) p.open.push({ what: 'What it loads', why: 'Many files are packed into this one, so its own loads can not be told from missing files.' }); p.open.push({ what: 'What it does when it runs', why: 'This page reads scripts. It never runs them.' }); }
       if (p.skill) p.open.push({ what: 'Whether the agent does what the text asks', why: 'No check of the files can prove that. Use a test case for it.' });
       p.state = p.broken ? 'broken' : p.look ? 'look' : p.proven ? 'holds' : 'open';
     }
