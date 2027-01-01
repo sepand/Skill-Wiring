@@ -8,6 +8,7 @@ const { gzipSync } = await import('node:zlib'), names = [...rd('page.cjs').match
 const packed = `// The files of the page, packed.\nconst Z = ${JSON.stringify(Object.fromEntries(names.map(n => { const z = gzipSync(fs.readFileSync(R + 'app/' + n), { level: 9 }); z[9] = 255; return [n, z.toString('base64')]; })))};\nexports.names = Object.keys(Z); exports.get = p => Object.hasOwn(Z, p) ? require('zlib').gunzipSync(Buffer.from(Z[p], 'base64')) : null;`;
 const one = `#!/usr/bin/env node
 // Skill Wiring checker, all in one file. Built by tools/bundle.mjs. Try: node skill-wiring.cjs --help
+${rd('LICENSE').trimEnd().split('\n').map(x => ('// ' + x).trimEnd()).join('\n')}
 'use strict';
 const own = {}, made = {};
 const at = (dir, p) => p[0] === '.' ? require('path').posix.join(dir, p) : p;
@@ -23,8 +24,8 @@ fs.writeFileSync(R + 'workflow/skill-wiring.cjs', one); fs.mkdirSync(R + 'workfl
 // a plain zip, with the same bytes every time
 const T = Array.from({ length: 256 }, (_, n) => { for (let k = 0; k < 8; k++) n = n & 1 ? 0xedb88320 ^ (n >>> 1) : n >>> 1; return n >>> 0; }), crc = b => { let c = ~0; for (const x of b) c = T[(c ^ x) & 255] ^ (c >>> 8); return ~c >>> 0; };
 const { deflateRawSync } = await import('node:zlib'), parts = [], dir = []; let off = 0;
-for (const f of ['README.md', 'skill-wiring.cjs', 'skill-check.yml', 'pre-commit', 'skill-wiring/SKILL.md', 'skill-wiring/scripts/skill-wiring.cjs']) {
-  const raw = fs.readFileSync(R + 'workflow/' + f), z = deflateRawSync(raw, { level: 9 }), name = Buffer.from('skill-wiring/' + f), h = Buffer.alloc(30), c = Buffer.alloc(46);
+for (const f of ['LICENSE', 'README.md', 'skill-wiring.cjs', 'skill-check.yml', 'pre-commit', 'skill-wiring/SKILL.md', 'skill-wiring/scripts/skill-wiring.cjs']) {
+  const raw = fs.readFileSync(R + (f === 'LICENSE' ? '' : 'workflow/') + f), z = deflateRawSync(raw, { level: 9 }), name = Buffer.from('skill-wiring/' + f), h = Buffer.alloc(30), c = Buffer.alloc(46);
   h.writeUInt32LE(0x04034b50, 0); h.writeUInt16LE(20, 4); h.writeUInt16LE(8, 8); h.writeUInt16LE(0x5d9e, 12); h.writeUInt32LE(crc(raw), 14); h.writeUInt32LE(z.length, 18); h.writeUInt32LE(raw.length, 22); h.writeUInt16LE(name.length, 26);
   c.writeUInt32LE(0x02014b50, 0); c.writeUInt16LE(0x0314, 4); h.copy(c, 6, 4, 30); c.writeUInt32LE((0o100644 << 16) >>> 0, 38); c.writeUInt32LE(off, 42);
   parts.push(h, name, z); dir.push(c, name); off += 30 + name.length + z.length;

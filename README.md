@@ -152,4 +152,4 @@ How agents treat skills changes often. Those facts were checked on December 30, 
 
 The examples are other people's work, under the MIT license: [Spec Kit](https://github.com/github/spec-kit) by GitHub, and [pstack](https://github.com/cursor/plugins/tree/main/pstack) by Lauren Tan. The YAML reader is [js-yaml](https://github.com/nodeca/js-yaml). Their license texts are in [THIRD-PARTY.md](THIRD-PARTY.md). Skill Wiring is not made or endorsed by any of them, or by the makers of the agents it compares.
 
-Skill Wiring itself has no license yet. Until it does, please ask before you copy or change the code for your own project.
+Skill Wiring itself is under the [MIT license](LICENSE) too. You can use, change and share it, also at work. Keep the license notice with your copy.
