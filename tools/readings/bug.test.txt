@@ -1,0 +1,60 @@
+2 | Tells the agent what it does: check that the bug is really gone.
+5 | The title.
+7 | The job: hold the fix against the first report and write down the result.
+15 | What you typed should say which bug. The forms below are all fine.
+17 | The short name, in one of three ways.
+26 | Second: the name from the assess or fix skill in this same talk, if the fix report is really there.
+27 | Third: look in the folders. If just one bug has a fix report, take that one.
+29 | Show you the list and ask.
+36 | The first report has to be there.
+37 | The fix report has to be there too. If it is not, stop and send you to fix.
+38 | If there is a test report already, ask you. With nobody there, refuse.
+39 | Read both, to know the two things below.
+40 | What went wrong and how to see it, from the first report.
+41 | What was changed, from the fix report.
+47 | A bold label for the add-on check that runs before the checks.
+82 | Step 1: decide what to check.
+83 | First: what shows that the bug is gone?
+84 | Do the same steps that showed the bug before.
+85 | Run the new tests.
+86 | Run the bigger set of tests around it. A "regression suite" is a set of tests that shows if something old broke.
+87 | Second: what shows that nothing else broke?
+88 | The tests that were there already.
+89 | The tools that check the code without running it, if you use them.
+91 | Step 2: do the checks.
+92 | Do each one, and note the command, the exit status and a few lines of what it said. "Exit status" is the number a program ends with. 0 means it went well.
+93 | Leave out what could delete things, use the network or cost a lot, and write "skipped" with the reason.
+94 | If something cannot be run, write "not-run" with the reason. Do not make up a result. || An agent that cannot run a test may write what it expects to happen.
+96 | Step 3: decide how it went.
+97 | Choose one of the three below.
+98 | Good: all important checks passed, and the bug does not show any more.
+99 | In part: the bug is gone, but something else broke or is not clear.
+100 | Not good: the bug is still there, or the fix broke other things.
+101 | Do not say more than you know. If nobody did the steps, say that.
+103 | Step 4: write the test report.
+105 | Save it in the shape below.
+108 | The title of the new file.
+111 | In the file: the date of the test.
+113 | In the file: a link to the fix report.
+114 | In the file: the result. Keep one word.
+118 | A blank for the result in one or two sentences.
+120 | A heading in the file.
+122 | The column names of the table with checks.
+124 | The row for the steps that showed the bug. This is the one that counts most.
+125 | The row for the new tests.
+126 | The row for the bigger set of tests.
+127 | The row for the tools that check the code.
+129 | A heading in the file.
+131 | A blank for a few lines of what the programs said.
+133 | A heading in the file. "Residual" means what is left.
+135 | One line for each thing that is not covered.
+139 | A blank for the advice. Three samples follow.
+140 | A sample: it is done.
+141 | A sample: wait. "Staging" is a copy of the real system, used for trying things out.
+142 | A sample: it is not fixed, so look into it again.
+185 | The name, and where the test report is.
+186 | The result.
+187 | If it is not good, go back to assess with what you found now.
+191 | Do not change the code here. Only check and write the report. || A tester who also repairs can no longer say if the fix was good.
+192 | Do not write over a test report without asking.
+193 | Tests alone are not enough for "verified". If the first report had steps and nobody did them, the result is "partial". || Tests can pass while the user still has the problem.

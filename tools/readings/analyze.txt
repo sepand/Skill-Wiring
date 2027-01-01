@@ -1,0 +1,128 @@
+2 | Tells the agent when to use it: after the tasks are made and before the building starts. "Non-destructive" promises that it changes nothing. "Cross-artifact" means it compares several files.
+4 | The bash command. --require-spec and --require-tasks make the script stop if either file is missing. --include-tasks adds tasks.md to the list of documents it sends back.
+5 | The PowerShell version, with the same three demands.
+6 | The Python version.
+19 | A bold label for the add-on check that runs before the comparison.
+47 | Printed at the end of the block and also meant for the agent: wait for the add-on, then go on to the Goal.
+52 | A heading for the purpose. Earlier lines say "before proceeding to the Goal" and mean this place.
+54 | What it looks for: things that disagree, are said twice, are vague or are missing, across the spec, the plan and the tasks. If there is a data model, its field limits are checked too. It may only run when the task list is complete. || Run too early, it would report every missing task as a problem.
+56 | A heading for the limits that hold the whole time.
+58 | The strictest rule here: change no file. It writes a report in the chat and may offer a repair plan, but you have to say yes first. || An agent that finds a mistake wants to fix it. You would lose the chance to decide which of two documents was right.
+60 | The project's rules win every argument. A clash with them is always the most serious kind, and then the spec, plan or tasks have to change. If the rule itself is wrong, change it with the constitution skill, not here. || The agent could smooth over a clash by reading the rule more loosely.
+64 | A heading: step 1, get the files.
+66 | Run the script once. The part with SPECIFY_FEATURE_NO_PERSIST=1 is a setting for this one run. It tells the script not to change the note of which feature is the current one, even if the check fails. || Looking at another feature for a moment would quietly switch your whole project to it.
+68 | SPEC is now short for the path of the spec.
+69 | PLAN is short for the path of the plan.
+70 | TASKS is short for the path of the task list.
+71 | DATA_MODEL is short for the path of the data model, if there is one.
+73 | Stop if a needed file is missing, and say which command makes it. The rest is a tip for text with an apostrophe in a shell command.
+76 | A heading: step 2, read. "Progressive disclosure" means start small and read more only when needed.
+78 | Read only what is needed from each file.
+80 | What to take from the spec.
+82 | What the feature is about.
+83 | What it has to do.
+84 | How you know it succeeded.
+85 | Who does what with it.
+86 | The odd cases, if they are there.
+88 | What to take from the plan.
+90 | The chosen build and tools.
+91 | What it says about data.
+92 | The phases.
+93 | The technical limits.
+95 | What to take from the task list.
+97 | The task numbers.
+98 | What each task says.
+99 | Which phase each belongs to.
+100 | Which can run side by side.
+101 | Which files they name.
+103 | What to take from the data model, if there is one.
+105 | The names of things and fields, where they are written, and every limit on them, even one hidden in a type such as a text of at most 50 characters.
+106 | No data model, or no limits in it: skip these checks. Do not make any up, and do not treat it as an error.
+108 | What to take from the project's rules.
+110 | Read the file, so the rest can be held against it.
+112 | A heading: step 3, make an overview. A "semantic model" is a list sorted by meaning and not by file.
+114 | The agent makes these lists for itself. They are not for you, so it should not print whole files.
+116 | List every requirement and every success point, each with a fixed name. If it has a number such as FR-001, use that. Leave out goals you can only measure after release, because no task can cover them. || The same requirement could get two names, and the count of what is covered would be wrong.
+117 | List what users do, and when each counts as done.
+118 | Tie each task to what it is for. If there is no number to go by, use matching words.
+119 | List each field with a limit. Two fields with the same name on different things stay apart.
+120 | Tie each field to the tasks that name it. Keep the ones that lead nowhere, because those are needed in step 4.
+121 | List the project's rules with their MUST and SHOULD sentences. "Normative" means a sentence that sets a rule. || Without MUST in the constitution, there is nothing here to hold the plan against.
+123 | A heading: step 4, search for problems. A "pass" is one round of looking for one kind.
+125 | Report what matters, at most 50 points. The rest is summed up in one line. "High-signal" means worth your time.
+127 | A heading: round A, things said twice.
+129 | Find requirements that say nearly the same.
+130 | Mark the weaker one, so the two can be joined.
+132 | A heading: round B, vague things.
+134 | Point out nice words with no number behind them.
+135 | Point out blanks nobody filled in. TKTK is an old writer's mark for "still to come".
+137 | A heading: round C, things that say too little.
+139 | A requirement that says "handle" or "support" but not what, or not how you know.
+140 | A story that does not say when it is done.
+141 | A task that names a file or part that appears nowhere else.
+143 | A heading: round D, clashes with the project's rules.
+145 | Anything that goes against a MUST.
+146 | Any section or check that the rules demand and that is missing.
+148 | A heading: round E, holes.
+150 | A requirement that no task builds. This is the most useful check in the whole skill. || You would only find out at the end that something was never built.
+151 | A task that belongs to nothing. Often that is extra work nobody asked for.
+152 | A success point that needs work, such as a speed target, with no task for it.
+153 | A field with a limit that no task points to properly. Only naming the document does not count, and neither does a task that only tests it.
+154 | The field and the pointer have to belong together. Standing in the same task is not enough. The example shows one that looks right and is not.
+155 | Report pointers that lead nowhere, with the task number. Do not guess what was meant.
+157 | A heading: round F, things that do not agree.
+159 | The same thing under two names. "Drift" means it changed little by little.
+160 | A thing that is in the plan and not in the spec, or the other way.
+161 | Tasks in an impossible order.
+162 | Two demands that cannot both be met.
+163 | A task with a limit that differs from the data model, even if it points to the right place.
+164 | For each such clash, say which field, which task, both limits and both places. Do not complain when the same limit is only worded differently. If the limit itself is unclear, report it as vague.
+166 | A heading: step 5, how serious is each point?
+168 | Use these four levels. A "heuristic" is a rule of thumb.
+170 | The most serious: breaks a project rule, a main file is missing, or a basic part has no task at all.
+171 | Serious: two demands clash, security or speed is vague, something cannot be tested, or a field's limit is missing or contradicted.
+172 | Medium: different names for one thing, a missing task for speed or security, an odd case with too little detail.
+173 | Small: wording.
+175 | A heading: step 6, the report.
+177 | Print the report in the chat, in the layout below. "No file writes" repeats that nothing is saved.
+179 | The title of the report. It is not in a code block, so it looks like a section of this skill, but it is text to print.
+181 | The column names of the main table.
+183 | A sample row. L120-134 means lines 120 to 134.
+185 | One row for each point. The number starts with the first letter of its kind, so a second run gives the same numbers.
+187 | The title of the second table.
+189 | The column names: which requirement, is there a task for it, which one, and remarks.
+192 | The title of the table for fields with limits. Printed only if there are any.
+194 | The column names of that table.
+197 | Field problems go in the main table with the rest and count toward the 50. They do not change how the coverage percentage is worked out.
+199 | A list of clashes with the project's rules. Left out if there are none.
+201 | A list of tasks that belong to nothing. Left out if there are none.
+203 | A title for the numbers.
+205 | How many requirements there are.
+206 | How many tasks there are.
+207 | How many requirements have at least one task, as a percentage.
+208 | How many vague points were found.
+209 | How many were said twice.
+210 | How many are of the most serious kind.
+212 | A heading: step 7, what to do now.
+214 | A short block with advice at the end.
+216 | With serious problems: fix them before you build. This is advice. Nothing stops the implement skill from running.
+217 | With only small ones: you can go on, with tips for later.
+218 | Name the exact command or change, not "improve the spec". The names in capitals become real commands.
+220 | A heading: step 8, offer help.
+222 | Ask if you want help with the most important points. N is a number that the agent fills in. It may not make the changes by itself.
+224 | A heading: step 9, the add-on check after the work.
+226 | Once the report is out, look for the add-on list. The order matters, because an add-on could start something new.
+256 | A heading for general principles.
+258 | A heading about reading and writing sparingly. "Context" is all the text the agent has in view.
+260 | Say what somebody can act on. A "token" is a piece of a word. It is how a model counts text.
+261 | Read a bit at a time.
+262 | At most 50 rows. Sum up the rest.
+263 | The same files should give the same numbers each time. "Deterministic" means no surprises. It is a wish, because a model never does exactly the same twice.
+265 | A heading for the way of working.
+267 | Change no file, said for the third time. It is repeated because it is the promise the whole skill rests on.
+268 | Do not make up a section that is missing. Say that it is missing.
+269 | Clashes with the project's rules come first.
+270 | Quote the place itself, not a general remark.
+271 | If nothing is wrong, say so and show the numbers as proof. || The agent would go looking for small things, just to have something to report.
+273 | A heading for your own words.
+275 | A slot that is swapped for what you typed, the same as $ARGUMENTS. Here it stands alone at the end, so the last thing the agent reads is your request.

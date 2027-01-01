@@ -1,0 +1,60 @@
+2 | Tells the agent when to use it: the spec is ready and it is time to decide how to build it. "Design artifacts" are the files that come out: research, data model, contracts and a quick start guide.
+4 | A button offered at the end: go on to the task list.
+5 | The button starts the tasks skill.
+6 | The text handed to tasks when you press it.
+8 | A second button, for making a checklist.
+9 | This button starts the checklist skill.
+10 | The text handed to checklist. It stops at "domain..." so you can add the topic. There is no send line, so it waits for you.
+12 | The bash command. setup-plan.sh finds the feature, copies the plan template into its folder and answers with the paths.
+13 | The PowerShell version, for Windows.
+14 | The Python version.
+27 | A bold label for the add-on check that runs before the plan is written.
+62 | Step 1: run the script and take four values from its answer: the spec, the plan file, the feature's folder and the branch. The script has also put an empty plan in place. The second half is a tip for text with an apostrophe in a shell command. || The agent would not know which feature to plan, and there would be no plan file to fill in.
+64 | Step 2: read the spec, the project's rules and the empty plan. "Already copied" is a hint that the script did it, so the agent should not make the file again.
+66 | Step 3: fill the plan by following its own headings. The six lines below are the order of work. The section called Phases explains them further.
+67 | Write down the language, tools and limits. Anything unknown gets the marker NEEDS CLARIFICATION. || Without the marker, a guess looks like a decision.
+68 | Hold the plan next to the project's rules and write down how it follows each one.
+69 | A "gate" is a check you have to pass before going on. If the plan breaks a rule, it needs a written reason. With no reason, stop with an error. || Rules would turn into suggestions.
+70 | Phase 0: look up everything that was marked unknown and write the results in research.md. The marks have to be gone afterwards.
+71 | Phase 1: write the data model, the contracts and the quick start guide.
+72 | Check the rules a second time. The first check was before the design existed, so the design itself was not looked at yet.
+110 | This is where it ends. It may not start on tasks or code. The final message names the branch, the plan and the files it made. || A plan command that keeps going would start building before you have read the plan.
+112 | A heading. Step 3 named the phases, and here is how each one goes.
+114 | A heading for the first phase: finding things out.
+116 | First, collect everything that is still unknown.
+117 | Each marker becomes something to look up. The arrow means "turns into".
+118 | Each library or tool: look up how it is best used.
+119 | Each link with another system: look up how that is usually done.
+121 | Hand each question to a helper agent, if your tool has them. "Dispatch" means send off. Agents without helpers do the looking up themselves.
+124 | A pattern for the helper's job, once for each unknown.
+125 | The words of the job. The curly brackets are blanks that the agent fills in. No program does it.
+126 | The same for each choice of technology.
+127 | The words of that job: how is this tool best used in this field?
+130 | Bring all the answers together in one file, three lines for each.
+131 | What was chosen.
+132 | Why it was chosen. "Rationale" means reason.
+133 | What else was looked at. This saves the next person from doing it all again.
+135 | What must exist at the end of this phase: research.md, with nothing left open.
+137 | A heading for the second phase: designing.
+139 | Do not start until the research is done. "Prerequisites" are the things that must be there first.
+141 | Take the things the spec talks about and write them in data-model.md. An "entity" is a thing you keep track of, such as a customer or an order.
+142 | For each one: its name, what is known about it, and how it is tied to the others.
+143 | What counts as valid, such as "an email address needs an @".
+144 | Which states it goes through, if it has any.
+146 | Describe how others talk to it. A "contract" is an agreement: send me this and you will get that. Skip it if nobody outside uses it.
+147 | Find out what users or other systems can reach.
+148 | Write it in the form that is normal for this kind of project.
+149 | Samples of what a contract is for each kind of project. "CLI" is a tool you use by typing commands.
+150 | Nothing outside uses it, so there is nothing to agree on.
+152 | Write a short guide for trying out the finished feature.
+153 | Steps that someone can really run and that show the whole feature working from start to finish. "End-to-end" means through every part.
+154 | What you need, how to set it up, what to run, and what you should see.
+155 | Point to the other files and do not copy them, or they will soon say different things.
+156 | No full code here. || The plan would turn into the first draft of the code, and the tasks skill would copy it.
+157 | The guide is for checking. How to build it belongs in tasks.md.
+159 | What must exist at the end of this phase.
+161 | A heading for two rules that hold throughout.
+163 | Use full paths when working with files, and short paths inside documents. A full path in a document would only work on your computer.
+164 | Stop with an error if a rule is broken or something is still open. Do not carry on quietly.
+168 | Done means the plan is followed to the end and the files are there.
+170 | Done means you know the branch, where the plan is, and which files were made.

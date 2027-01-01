@@ -1,0 +1,231 @@
+2 | Tells the agent when to use it: you want a checklist of your own for this feature, on a topic you choose. "Custom" sets it apart from the one that specify makes by itself.
+4 | The bash command. --require-spec makes the script stop if there is no spec yet. --template checklist-template asks it to send the checklist template along in the same answer.
+5 | The PowerShell version, with the same two demands.
+6 | The Python version.
+9 | A heading, and also the idea behind the whole skill. A unit test is a small check that one piece of code does its job. Here the thing being checked is a sentence in the spec.
+11 | The one thing the agent must not get wrong: the list asks if the requirements are written well. It does not ask if the software works. || The agent slides back into an ordinary test list, because that is what "checklist" usually means.
+13 | A label: the next four lines are what this list is not.
+15 | Not this: it checks a button in the finished app.
+16 | Not this: it checks how the code behaves.
+17 | Not this: 200 is the web's code for "OK", so this checks a running system.
+18 | Not this: comparing code with the spec is a job for other skills.
+20 | A label: the next five lines are what the list is for.
+22 | A good one: it asks if something was written down for every kind of card. That is completeness.
+23 | A good one: it asks if a vague phrase has a number. That is clarity.
+24 | A good one: it asks if the same thing is described the same way everywhere. That is consistency.
+25 | A good one: it asks if a group of users was thought of at all. That is coverage.
+26 | A good one: it asks if the spec says what to do when something goes wrong.
+28 | The same idea as a comparison. The spec is like code and the list is like its tests. The capitals before "NOT" repeat the border.
+30 | A label for the rules on who may tick the boxes.
+32 | The list belongs to the person who reviews it. "Artifact" just means a file that a skill makes.
+33 | A tick means: a reviewer read the requirement and found it good.
+34 | A tick does not mean that the code is written. || Someone could read a fully ticked list as "the feature is finished".
+35 | This skill may add points but may never tick them. || The agent would approve its own work, and the implement skill would let you through.
+36 | The agent may help to judge the points only if the reviewer asks for it.
+37 | The one exception: requirements.md is kept up to date by the specify and clarify skills, which do tick it. That exception does not hold for the lists made here.
+49 | A bold label for the add-on check that runs before the list is made.
+77 | Printed at the end of the block and also meant for the agent: wait for the add-on, then start the steps.
+82 | A heading. The numbered steps start here.
+84 | Step 1: run the script and take three values from its answer: the feature's folder, which documents exist, and the template text.
+85 | Use full paths from the top of the disk. "Absolute" means it works from any folder. || A short path depends on where the agent happens to be, and a file could end up in the wrong place.
+90 | Step 3: ask up to three questions before writing. They have to come from your request and not from a standard list. "Dynamic" means made up on the spot. The rules follow.
+91 | The questions build on your own words and on what the spec, plan and tasks say.
+92 | Ask only if the answer would change the list.
+93 | Leave a question out if you already answered it in what you typed. In the finished skill, $ARGUMENTS is replaced by your words right here in this sentence too.
+94 | One sharp question is better than three broad ones.
+96 | A label. The five lines below are how the agent gets to its questions. "Algorithm" just means a fixed series of steps.
+97 | Collect hints: the topic, signs of risk, who will use the list, and things you named. "A11y" is short for accessibility.
+98 | Group the hints into at most four topics, most important first.
+99 | Work out who will use the list and when, if you did not say.
+100 | Look for what is missing: how wide, how strict, where the risk is, what to leave out, and how to measure.
+101 | Build each question from one of the kinds below. An "archetype" is a model to follow.
+102 | A question about how wide it should go.
+103 | A question about which risks matter most. A "gating check" is one that has to pass before you may go on.
+104 | A question about how strict it should be: a quick look or a formal gate before release.
+105 | A question about who will read it.
+106 | A question about what to leave out.
+107 | A question about a kind of situation nobody mentioned, such as what happens after a failure.
+109 | A label for how the questions should look.
+110 | Choices go in a small table with three columns.
+111 | Five choices at most. Skip the table if an open question is clearer.
+112 | Do not ask for what you already said.
+113 | Do not make up topics. "Hallucination" means the agent states something with nothing behind it. When unsure, it has to ask.
+115 | What to assume when nobody is there to answer, for example in an automated run. || The agent would stop and wait forever, or guess something different each time.
+116 | Assume a normal level of strictness.
+117 | Assume that a reviewer will read it if it is about code, and the writer if not.
+118 | Take the two most important topics.
+120 | Ask the questions with a short label. If two or more kinds of situation are still unclear afterwards, up to two more may follow, each with its reason. Five in total is the ceiling, and you can say no to more.
+122 | Step 4: put what you typed and what you answered together.
+123 | Decide on the topic of the list.
+124 | Collect the points you said must be in it.
+125 | Put each topic under one of the fixed groups. "Scaffolding" is the frame to hang things on.
+126 | Fill the rest from the spec, plan and tasks, and make nothing up.
+128 | Step 5: read the feature's documents.
+129 | The spec, for what is needed.
+130 | The plan, for the technical side.
+131 | The task list, if there is one.
+133 | A label. It is about reading sparingly, because an agent can only keep so much text in view.
+134 | Read only the parts that matter for the chosen topics. || Big files push out the instructions, and the work gets sloppier toward the end.
+135 | Shorten long parts to a few points.
+136 | "Progressive disclosure" means start small and read more only when something is missing.
+137 | For very long documents, work from short notes and not from the full text.
+139 | Step 6: write the list, in the shape of the template from step 1.
+140 | Make the folder if it is not there.
+141 | Choose a name for the file.
+142 | Short and about the topic, such as security.md.
+143 | The shape: the topic, then .md.
+144 | What to do if the file is or is not there.
+145 | New file: start counting at CHK001. The number lets people point at one line.
+146 | File is there: add below what exists and count on from the last number. || Two points would share a number, and a remark about CHK003 could mean either.
+147 | Never remove what is already in the list. || Ticks that a reviewer placed would be lost.
+148 | New points always start with an empty box. Only the reviewer ticks.
+150 | The main rule once more, right before the writing starts, because this is where it goes wrong.
+151 | Each point looks at the text of the requirements, from the five angles below.
+152 | Is anything missing?
+153 | Is it precise, with only one way to read it?
+154 | Do the requirements agree with each other?
+155 | Could two people check it and reach the same answer?
+156 | Are the odd situations there too?
+158 | The groups the list is divided into. Each becomes a heading in the file.
+159 | A group for what is missing.
+160 | A group for what is vague.
+161 | A group for what does not match.
+162 | A group for whether success can be measured.
+163 | A group for the different paths through the feature.
+164 | A group for the limits, such as zero, one or far too many.
+165 | A group for how well it has to work, such as speed and security.
+166 | A group for what it depends on and what was assumed.
+167 | A group for what is unclear or contradicts itself.
+169 | A label. Wrong and right samples follow, side by side.
+171 | These are wrong, because they test the software.
+172 | Wrong: you would need the finished page to answer it.
+173 | Wrong: this is a job for a tester.
+174 | Wrong: it checks what a click does.
+176 | These are right, because you can answer them by reading the spec.
+177 | Right: asks if the number of cards was written down at all.
+178 | Right: asks for a size in place of the word "prominent".
+179 | Right: asks if the same rule holds everywhere.
+180 | Right: asks if people without a mouse were thought of.
+181 | Right: asks if the spec covers a missing image.
+182 | Right: asks if the waiting time was described.
+183 | Right: asks what comes first when several things want attention.
+185 | A label for the shape of one point.
+186 | Introduces the pattern below.
+187 | Write it as a question.
+188 | Ask about what is written, or what is not.
+189 | Add the angle in square brackets, so a reader can see what kind of problem it looks for.
+190 | Point to the place in the spec. The § sign means "section".
+191 | Use [Gap] when you are asking about something that is not there, since you cannot point to a place.
+193 | More samples, sorted by angle.
+195 | Samples about what may be missing.
+196 | Asks if every way the API can fail is covered.
+197 | Asks if accessibility was written down for everything you can press.
+198 | Asks if there are rules for small screens. A "breakpoint" is the width at which the layout changes.
+200 | Samples about vague words.
+201 | Asks how many seconds "fast" is, and points to the place in the spec.
+202 | Asks how "related" is decided.
+203 | Asks what "prominent" means in a way you can measure.
+205 | Samples about things that do not agree.
+206 | Asks if the menu follows the same rules on all pages.
+207 | Asks if cards look the same on two different pages.
+209 | Samples about situations.
+210 | Asks what is shown when there is nothing to show yet.
+211 | Asks about two people doing something at the same time.
+212 | Asks about the case where only half of the data arrives.
+214 | Samples about measuring.
+215 | Asks if you could test this requirement.
+216 | Asks if two people would judge "balanced" the same way.
+218 | A label. It lists the kinds of situation to look for.
+219 | The kinds are: the normal path, another path to the same end, something going wrong, getting back to normal, and how well it works.
+220 | The standard question for each kind. The brackets are a blank to fill.
+221 | If a kind is missing, ask if that was on purpose. || A gap would pass as a decision.
+222 | If the feature changes stored data, also ask how to undo it. "State mutation" means data being changed. "Rollback" means going back to how it was.
+224 | A label for the rules about pointing back to the spec. "Traceability" means you can see where each point comes from.
+225 | At least four out of five points need such a pointer. || A reviewer could not find the sentence that a point is about.
+226 | Point to a section, or use one of the four markers when there is nothing to point to.
+227 | If the spec has no numbers to point to, make that the first point on the list.
+229 | A label for the points about weak spots.
+230 | Introduces samples about the requirements.
+231 | A sample for a vague word.
+232 | A sample for two places that say different things.
+233 | A sample for something taken for granted. "Validated" means somebody checked that it is true.
+234 | A sample for something outside your control.
+235 | A sample for a term nobody explained.
+237 | A label for keeping the list short.
+238 | Aim for 40 points at most and keep the most important. A "soft cap" is a guide and not a hard limit.
+239 | Join points that ask nearly the same.
+240 | Put many small odd cases into one point.
+242 | A hard ban. The lines below show what turns the list into the wrong kind of list. || These are exactly the phrases an agent reaches for first.
+243 | Do not start with a testing word followed by what the software does.
+244 | Nothing about running code or what a user clicks.
+245 | No phrases that say "it works" without saying what that means.
+246 | None of these action words. They belong to a running app.
+247 | No test cases and no test plans. QA means quality assurance, the testing team.
+248 | No technical choices.
+250 | The sentence shapes to use. The brackets are blanks to fill.
+251 | A shape for asking if something is written down.
+252 | A shape for asking what a vague word means.
+253 | A shape for comparing two sections.
+254 | A shape for asking if it can be measured.
+255 | A shape for asking about odd cases.
+256 | A shape for asking about what is missing.
+258 | Step 7: follow the template for the layout. If the template cannot be found, the whole layout is described here as a fallback: title, dates, a note that a tick means a reviewer approved, groups, numbered boxes, and a note that implement reads the boxes but does not change them. || Without the fallback, a missing file would lead to a list in some other shape, and implement counts these boxes.
+260 | Step 8: tell you where the file is, how many points it has, and if it is new or was added to.
+261 | Which topics were chosen.
+262 | How strict it is.
+263 | Who it is for and when to use it.
+264 | Which of your own must-have points are in it.
+266 | Explains the choice of short names: each run makes a new file or adds to one that is there.
+268 | So you can have several lists for one feature.
+269 | So the name tells you what the list is for.
+270 | So it is easy to find in the folder.
+272 | Advice to you more than to the agent: remove old lists. An old list with open boxes will make implement stop and ask.
+274 | A heading for a set of ready samples, by topic.
+276 | Samples for a list about how it looks and feels.
+278 | A reminder that these ask about the text, not the software.
+280 | Asks if the order of importance on the page can be measured.
+281 | Asks if the number and place of things is written down.
+282 | Asks about the look of a button when you point at it, reach it with the keyboard, or press it.
+283 | Asks if accessibility covers everything you can press.
+284 | Asks what is shown when an image does not load.
+285 | Asks if "prominent" can be measured.
+287 | Samples for a list about an API, the way other programs talk to yours.
+289 | Introduces the samples for this topic.
+291 | Asks what an error looks like, for every kind of failure.
+292 | Asks for a number: how many requests are allowed.
+293 | Asks if signing in works the same way everywhere. An "endpoint" is one address of the API.
+294 | Asks how long to wait and when to try again.
+295 | Asks how a new version is handled without breaking old users.
+297 | Samples for a list about speed.
+301 | Asks for numbers.
+302 | Asks if the most important paths have a target.
+303 | Asks about quiet times and busy times.
+304 | Asks if you could measure it.
+305 | Asks what may get worse when it is very busy, and what may not.
+307 | Samples for a list about security.
+311 | Asks if everything that needs a sign-in says so.
+312 | Asks how sensitive data is protected.
+313 | Asks if somebody wrote down who might attack and how. That is a threat model.
+314 | Asks if it fits the laws and standards that apply.
+315 | Asks what to do after a break-in.
+317 | A heading. Wrong samples once more, now in full.
+319 | A label for four wrong lines.
+322 | Wrong: starts with "Verify" and needs a finished page.
+323 | Wrong: starts with "Test".
+324 | Wrong: starts with "Confirm" and checks a click.
+325 | Wrong: counts what is on the screen.
+328 | A label for the same points done right.
+331 | The first wrong line put right: is the number written down?
+332 | The second put right: is it described the same way everywhere?
+333 | The third put right: is it clear what the click should do?
+334 | The fourth put right: is it written down how related items are chosen?
+335 | An extra one: is the waiting time described?
+336 | An extra one: can it be measured?
+339 | The difference in six short lines.
+341 | Wrong looks at the system.
+342 | Right looks at the text.
+343 | Wrong asks how it behaves.
+344 | Right asks how good the requirement is.
+345 | The wrong question, in short.
+346 | The right question, in short.
+350 | A bold label for the add-on check that runs after the list is saved.

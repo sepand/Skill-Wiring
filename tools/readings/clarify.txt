@@ -1,0 +1,170 @@
+2 | Tells the agent when to use it: the spec exists but leaves things open. It also sets the two main limits, up to five questions and answers written back into the spec.
+8 | The bash command. This script finds the current feature's folder. --json asks for a structured answer. --paths-only means give me the locations and skip the checks on which files exist.
+9 | The PowerShell version. -PathsOnly is the same option as --paths-only.
+10 | The Python version of the same command.
+23 | A bold label for the add-on check that runs before the questions start.
+58 | The purpose in one sentence. "Ambiguity" is anything that can be read two ways. The answers go into the spec itself, not into a separate file.
+60 | This belongs before planning. If you say you want to skip it, that is allowed, but the agent has to warn you that you may have to redo work. A "spike" is a quick throwaway test. || You could plan on top of open questions with nobody pointing it out.
+62 | The numbered steps start here.
+64 | Step 1: run the script one time only and take the values below from its answer. "Payload" is the data it sends back.
+65 | The folder of this feature.
+66 | The path of the spec file to work on.
+67 | Two more paths the answer holds. This skill does not need them yet.
+68 | If the answer cannot be read, stop and tell you what to do. "Abort" means end here.
+69 | A tip about quotes in shell commands. A word like I'm would end the quoted text too early, so the quote has to be written in a special way. || A command could break because your text has an apostrophe in it.
+71 | Step 2: read the project's rules if they exist, and carry on quietly if they do not.
+73 | Step 3: read the spec with a fixed list of topics in hand and mark each one Clear, Partial or Missing. A "taxonomy" is simply that list. The marks are for the agent's own use, so you do not get a long table. || Without the list, it asks about whatever stands out and misses whole topics, such as security.
+75 | Topic group: what the feature does.
+76 | Is it clear what the user wants to reach, and when it counts as reached?
+77 | Does it say what is left out?
+78 | Does it tell different kinds of users apart?
+80 | Topic group: the information the feature works with.
+81 | Which things are stored, what is known about each, and how do they relate?
+82 | What makes one record different from another? For example, can two users share an email address?
+83 | Which states can something go through, such as draft, sent and paid?
+84 | How much data is expected?
+86 | Topic group: how it feels to use.
+87 | What are the main paths a user follows?
+88 | What does the user see when something fails, when there is nothing yet, or while it loads?
+89 | Does it say anything about screen readers or other languages?
+91 | Topic group: how well it has to work, apart from what it does.
+92 | How fast? "Latency" is the wait for one answer. "Throughput" is how many it can handle.
+93 | How does it grow? "Horizontal" means more machines, "vertical" means a bigger one.
+94 | How often may it be down, and how does it come back?
+95 | Can the team see what is going on in the running system, through logs, numbers and traces?
+96 | Who may get in and do what? "AuthN/Z" is short for signing in and permissions. "Threat assumptions" means who you expect to attack it.
+97 | Which laws or standards apply? "If any" means skip this when there are none.
+99 | Topic group: the outside systems it leans on.
+100 | Which outside services does it use, and what happens when one is down?
+101 | Which file formats go in and out?
+102 | Which versions of a protocol are expected?
+104 | Topic group: what happens when things do not go to plan.
+105 | "Negative scenarios" are the cases where the user does something wrong or not allowed.
+106 | What if someone sends far too many requests? "Throttling" means slowing them down.
+107 | What if two people change the same thing at once?
+109 | Topic group: limits and choices that are already made.
+110 | Is a language, database or hosting place already fixed?
+111 | Which options were turned down, and why? Without this, somebody will bring them up again.
+113 | Topic group: do the words stay the same throughout?
+114 | One agreed word for each thing. "Canonical" means the official one.
+115 | Words that should no longer be used.
+117 | Topic group: how you know it is finished.
+118 | Can each acceptance point really be tested?
+119 | Is there a finish line you can measure?
+121 | Topic group: leftovers.
+122 | TODO notes and choices nobody made yet.
+123 | Nice words with no number behind them, such as "robust".
+125 | Every topic marked Partial or Missing may lead to a question, except in the two cases below.
+126 | No question if the answer would change nothing in how it is built or tested. "Materially" means enough to matter.
+127 | No question about how to build it. That is for the plan, so the agent only makes a note.
+129 | Step 4: make a list of up to five questions, most important first, and keep it to itself. "Queue" means they wait in line. || Showing all of them at once would turn it into a form, and later questions could not adapt to your earlier answers.
+130 | Five questions in total, however long the talk goes on. || It could turn into an endless interview.
+131 | Each question has to be quick to answer, in one of the two ways below.
+132 | Way one: pick from two to five choices that do not overlap. "Mutually exclusive" means only one can be true.
+133 | Way two: an answer of five words or fewer. The agent has to say so in the question.
+134 | Ask only what changes the design, the data, the tasks, the tests, the use, the running of it, or compliance.
+135 | Spread the questions. If security is still open, do not spend two questions on small things.
+136 | Leave out what is already answered, matters of taste, and planning detail, unless the spec would be wrong without it.
+137 | Prefer questions that save you from redoing work later.
+138 | If too much is open, pick the five with the highest score: how much it matters times how unsure it is. "Heuristic" means a rule of thumb, not exact maths.
+140 | Step 5: the talk with you. It goes round for each question.
+141 | One question per message. The capitals make it a firm rule. || You would get a wall of questions and answer only the first.
+142 | A bold label. The rules below hold for every question. "MC" is short for multiple choice.
+143 | The line starts with the bold word Question, and then a whole question ending in a question mark. It has to make sense by itself.
+144 | A title is not a question. The example shows one that is not allowed, because you could not tell what is being asked. || You would get lines such as "Acceptance matrix (FR-023)" and have to go and look it up.
+145 | The only thing allowed after the question mark is the requirement's number in brackets. The number helps the agent trace it, but you should never need it to understand the question.
+146 | Right after it, one plain sentence on why it matters, before any choices.
+147 | Everyday words only. The test: could somebody who has never seen Spec Kit answer this from the question alone?
+148 | What to do when there are choices.
+149 | The agent has to form an opinion first: which choice is best here?
+150 | It weighs what is normal for this kind of project.
+151 | It weighs what similar products do.
+152 | It weighs which choice carries the least risk.
+153 | It weighs what the spec already says you want.
+154 | Then it puts that choice at the top, with a reason in one or two sentences. || You would have to work out the best choice yourself, every time.
+155 | The exact layout of that line. [X] becomes the letter, and the angle brackets hold the reason.
+156 | After that, all the choices in a table.
+158 | The column names of the table.
+160 | Row A. The angle brackets are a blank for the text of the choice.
+161 | Row B.
+162 | Row C. The note in brackets is for the agent: add D and E if needed. It should not be printed.
+163 | A row for your own short answer, shown only when that makes sense.
+165 | The exact sentence to print under the table. It tells you the three ways to answer, so that "yes" is enough.
+166 | What to do when there are no clear choices.
+167 | The agent still offers an answer of its own.
+168 | The exact layout of that line.
+169 | The exact sentence to print, so you know how long the answer may be and that "yes" accepts the suggestion.
+170 | What to do with your reply.
+171 | "Yes" means: take what I suggested. This links your short word to the answer above it. || The literal word "yes" could end up in the spec as the answer.
+172 | Anything else has to fit one of the choices or be five words or fewer.
+173 | If your reply is unclear, ask once more. That does not use up one of the five questions, and it may not move on yet.
+174 | A good answer is kept in mind and the next question comes. "Working memory" means the conversation. This pulls against step 6, which says to save after every answer. Step 6 is the fuller rule.
+175 | Three reasons to stop asking.
+176 | Nothing important is left. The other questions are dropped.
+177 | You say you have had enough. Any of these words will do.
+178 | Five questions have been asked.
+179 | Do not say what is still to come. You might start to answer questions that will never be asked.
+180 | If nothing needs asking, say so right away and invent nothing.
+182 | Step 6: after each answer, put it into the spec at once. "Incremental" means bit by bit.
+183 | Keep the spec in mind as a whole and also as raw text, so that a small change does not rewrite everything.
+184 | Two things to do only for the first answer.
+185 | Make sure the spec has a section called Clarifications, and add it near the top if it is missing. The two # marks set its level.
+186 | Under it, a heading with today's date, so you can see later when things were decided.
+187 | Write down the question and the answer on one line. This is the record.
+188 | The record alone is not enough. The part of the spec it belongs to has to change as well. The lines below say where each kind of answer goes. || The spec would still say the old, vague thing, with the answer in a list that no later skill reads closely.
+189 | About what it does: change the requirements.
+190 | About who does it: change the user stories.
+191 | About information: change the data section, and keep its order.
+192 | About how well it works: turn the vague word into a number under the success points.
+193 | About things going wrong: add it to the edge cases.
+194 | About a word: use the agreed word everywhere, and mention the old one once at most.
+195 | Replace the old sentence and do not add a second one beside it. "Obsolete" means no longer true. || The spec would say two different things, and the next skill would pick one of them.
+196 | Save after every answer. If the talk is cut off, your answers are not lost. "Atomic overwrite" means replace the whole file in one go.
+197 | Leave the rest of the spec alone: same order, same heading levels.
+198 | Keep what is added short and easy to test. "Narrative drift" means the text slowly turning into a story.
+200 | Step 7: check after every save, and once more at the end.
+201 | One line per answer, and no doubles.
+202 | No more than five.
+203 | The vague words your answer was meant to clear up are gone.
+204 | Nothing earlier in the spec says the opposite.
+205 | The file still has a clean shape, and only these two headings are new.
+206 | The same thing has the same name everywhere.
+208 | Step 8: save the spec. FEATURE_SPEC is the path from step 1.
+210 | Step 9: the answers may have settled points on the spec's own checklist, so go through that list again.
+211 | Look for the list that the specify skill made.
+212 | No list means skip this and say nothing.
+213 | If the list is there, do the eight small steps below.
+214 | Open it.
+215 | Find the real tick boxes and only those. An x between the brackets means ticked. Boxes inside a code block are samples and do not count.
+216 | Note how each box stands now, so there is something to compare with afterwards. A "snapshot" is a copy of this moment.
+217 | Judge each point again against the new spec. The line says it was saved in step 7, but saving is step 8 and step 7 is the check. That is a real slip in Spec Kit. The meaning is still clear: use the newest version.
+218 | Touch a box only if its answer changed.
+219 | It passes now, so tick it.
+220 | It fails now, so take the tick away. This one matters: an answer can also undo something.
+221 | No change, so leave it exactly as it is, even a capital X. "Cosmetic diffs" are changes that show up in git and mean nothing.
+222 | Save the list, with nothing changed except the ticks. || Every run would show up in git as a rewritten file, and nobody could see what really changed.
+223 | Compare before and after, to fill the three lists for the final message.
+224 | List one: what passes now and did not before.
+225 | List two: what got worse. "Regression" means it used to be fine.
+226 | List three: what is still open.
+227 | Count the ticks before and after, such as 12 of 16 and then 15 of 16.
+229 | Rules that hold during the whole skill.
+231 | If there is nothing worth asking, say it in this exact sentence and suggest going on.
+232 | No spec yet: send you to the specify skill. It may not write one here.
+233 | The limit of five again. Asking you to explain an answer does not count.
+234 | Do not ask about tools and languages, unless the feature makes no sense without knowing.
+235 | When you say stop, it stops.
+236 | If everything was clear, show a short overview as proof and suggest the next step.
+237 | If five questions were not enough, say openly what is still unsettled and why. "Deferred" means put off. || You would think that everything is settled.
+239 | Your own words once more, at the end, to help choose what to ask about. {ARGS} is swapped for what you typed, the same as $ARGUMENTS. || The skill would still have your words at the top, but they would not steer which questions come first.
+277 | A heading for the final message. It is sent when the questions are done or when you stopped early.
+278 | How many questions you got and answered.
+279 | Where the spec is.
+280 | Which sections changed, by name.
+281 | How the spec's own checklist changed: the count before and after, and which points moved. Points that got worse have to be named too, not only the good news.
+282 | A table with one row per topic. Resolved: it was open and now it is settled. Deferred: put off. Clear: was fine already. Outstanding: still open, but minor.
+283 | If something is still open, say whether you can plan now or should ask again later.
+284 | The next command to run.
+288 | Done means the open points were found and the answers are in the spec.
+289 | Done means the checklist was looked at again, if there is one.
+291 | Done means you have been told the results.

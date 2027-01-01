@@ -1,0 +1,108 @@
+2 | Tells the agent when to use it: the plan is ready and has to be cut into jobs. "Dependency-ordered" means that whatever is needed first comes first.
+4 | A button offered at the end: check that the documents agree before building.
+5 | The button starts the analyze skill.
+6 | The text handed to analyze when you press it.
+8 | A second button: start building right away.
+9 | This button starts the implement skill.
+10 | The text handed to implement.
+13 | The bash command. setup-tasks.sh finds the feature, checks that the plan and spec are there, and sends back the task template.
+14 | The PowerShell version, for Windows.
+15 | The Python version.
+28 | A bold label for the add-on check that runs before the task list is made.
+63 | Step 1: run the script and take four values: the feature's folder, the template text, the template's path, and which documents exist. The first and third have to be full paths. The end is a tip for text with an apostrophe in a shell command. || The agent would not know what it can read, and might look for documents that were never made.
+65 | Step 2: read the feature's documents.
+66 | These two must be there. The plan says how to build it, the spec says what and for whom. || Tasks without the spec have no user stories to be sorted by.
+67 | Read these if they exist. The words in brackets say what the file is good for.
+68 | Read the project's rules if they exist.
+69 | Not every feature has every document. Work with what there is, and do not stop over a missing one.
+71 | Step 3: make the tasks, in the order below.
+72 | From the plan: the language, the libraries and the folders.
+73 | From the spec: the user stories and how important each is. P1 is the most important.
+74 | From the data model: the things to store and any fields with a limit, such as "at most 500 characters". Each is tied to the story that needs it.
+75 | From the contracts: which agreement belongs to which story.
+76 | From the research: choices that lead to setup work.
+77 | Group the tasks by user story. The exact rules are further down, in Task Generation Rules.
+78 | Show which story has to wait for which. A "graph" here is simply a list with arrows.
+79 | For each story, show what can be done at the same time.
+80 | Check that every story has all it needs and can be tested by itself.
+81 | Every field with a limit has to be named in at least one task, with a pointer to where the limit is written. Fix any that are missing before you finish. || A limit such as "at most 500 characters" could be left out of the code, and nobody would notice.
+83 | Step 4: write tasks.md in the shape of the template. An older script may not send the template text. Then read it from the path. That is a fallback for projects that were set up earlier. || On an older project the step would fail for no clear reason.
+84 | The feature's name, copied from the plan.
+85 | First phase: get the project ready.
+86 | Second phase: whatever all stories need. "Blocking" means nothing else can start before it.
+87 | After that one phase for each story, most important first.
+88 | What each phase holds: its goal, how to test it alone, tests if you asked for them, and the building work.
+89 | The last phase: finishing touches. "Cross-cutting" means it touches several stories at once.
+90 | Every task is one line in a fixed shape, described below. || The implement skill finds tasks by that shape. Lines in another shape are easily missed.
+91 | Each task names its file.
+92 | A section on which story comes after which.
+93 | Samples of what can be done side by side.
+94 | A section on how to go about it. "MVP" means the smallest version that is already useful.
+132 | What the final message has to hold.
+133 | How many tasks there are.
+134 | How many for each story.
+135 | What can be done at the same time.
+136 | How to test each story alone.
+137 | What to build first. Usually that is only the first story.
+138 | A last check that every line has the right shape.
+140 | Your own words once more, now as advice for this step. {ARGS} is swapped for what you typed.
+142 | Each task has to be clear enough for an agent to do with only the feature's documents at hand. "LLM" is the kind of model behind the agent. It does not mean that everything has to be copied into the task.
+144 | A heading. Earlier lines say "see Task Generation Rules below" and mean this place. || Rename it and those lines point to nothing.
+146 | The most important rule: sort by user story, not by kind of work. Then each story can be built and tested by itself. || You would get all the data work first and nothing you can try until the very end.
+148 | No test tasks, unless the spec or you ask for them. "TDD" means writing the test before the code.
+150 | A heading for the shape of a task line. It is required because other skills read it.
+152 | Introduces the shape.
+155 | The shape itself. Square brackets with a question mark are parts that may be left out. The rest is always there.
+158 | The five parts, one by one.
+160 | Every line starts with an empty box. The implement skill ticks it when the task is done. || With no box, there is nothing to tick, and progress is lost if the work stops halfway.
+161 | A number that counts up in the order of the work. Other files refer to a task by it.
+162 | [P] means this task can run at the same time as others. Add it only if it touches different files and waits for nothing. || A wrong [P] lets two tasks change the same file at once, and one undoes the other.
+163 | The story label says which user story the task belongs to. It is only used in the story phases.
+164 | The shape: US for user story, and then its number in the spec.
+165 | No label in the first phase, because that work belongs to no single story.
+166 | No label in the second phase, for the same reason.
+167 | Always a label in the story phases.
+168 | No label in the last phase.
+169 | What to do and in which file. || "Create the model" makes the agent choose a place, and it may choose a different one each time.
+171 | Samples of right and wrong lines.
+173 | Right: setup work, so no story label.
+174 | Right: can run side by side, belongs to no story, names its file.
+175 | Right: has all five parts.
+176 | Right: has no [P], because it needs the model from the task before it.
+177 | Wrong: no number and no story.
+178 | Wrong: no box to tick.
+179 | Wrong: no number.
+180 | Wrong: does not say in which file.
+182 | A heading. It says where each task comes from and where it goes.
+184 | The user stories come first. They decide how the list is divided.
+185 | Each story has its own phase.
+186 | Put everything a story needs into that phase.
+187 | The data part. A "model" is the code that describes one thing you store.
+188 | The working part. A "service" is the code that does the job.
+189 | The part people see or other programs call.
+190 | The tests, if you asked for them.
+191 | Say which story waits for another. Most should wait for none.
+193 | Tasks that come from the contracts.
+194 | Tie each contract to the story it serves.
+195 | If you asked for tests, each contract gets a test task that comes before the code.
+197 | Tasks that come from the data model.
+198 | Tie each stored thing to the story that needs it.
+199 | If several stories need it, build it in the first of them or in the setup.
+200 | Links between things turn into work in the service code.
+201 | The data model is the one true place for limits on a field, such as length or allowed values. "Canonical" means the official version. "Nullable" means it may be empty. "Enum" means a fixed list of allowed values.
+202 | The task has to name the exact field and the file, such as data-model.md and Request.Remark. One task may name several fields. || The agent that builds it would not know there is a limit to look up.
+203 | Each field needs its own pointer. That another field in the same task has one does not count.
+204 | Point to the limit and do not copy it. Write a limit in the task only if the task adds something stricter, and then say so. A task may never say something that goes against the data model. || The number would stand in two places, and one day they would differ.
+206 | Tasks that come from getting things ready.
+207 | What everybody shares goes in phase 1.
+208 | What everybody has to wait for goes in phase 2.
+209 | What only one story needs goes in that story's phase.
+211 | A heading for the order of the phases.
+213 | Phase 1: get ready.
+214 | Phase 2: the base. It has to be finished before any story starts.
+215 | From phase 3 on: the stories, most important first.
+216 | The order inside a story. The arrows mean "then". Tests come first if you asked for them.
+217 | After each phase you should have something that works by itself. An "increment" is one such step forward.
+218 | The last phase: finishing touches.
+222 | Done means the list is there, with phases, numbers and files.
+224 | Done means you know how many tasks there are, how they are divided, and what to build first.

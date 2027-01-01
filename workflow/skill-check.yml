@@ -1,0 +1,47 @@
+# Put this in .github/workflows/skill-check.yml, and skill-wiring.cjs in tools/.
+# It compares the skills in a pull request with the main branch and fails only on a proven break.
+name: Skill check
+on: pull_request
+permissions:
+  contents: read
+jobs:
+  skills:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      SKILLS: .                          # the folder that holds your skills
+      CHECKER: tools/skill-wiring.cjs
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Check what this change breaks
+        shell: bash
+        run: |
+          # The checker comes from the main branch, not from the pull request.
+          if ! git show "HEAD^1:$CHECKER" > "$RUNNER_TEMP/skill-wiring.cjs"; then
+            echo "The checker is not on the main branch yet, so nothing was checked." | tee -a "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          node "$RUNNER_TEMP/skill-wiring.cjs" pr HEAD^1 "$SKILLS" --md | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Run the test cases
+        if: ${{ !cancelled() }}
+        shell: bash
+        run: |
+          # The list of tests also comes from the main branch, so a pull request cannot drop the test it fails.
+          TESTS="${SKILLS%/}/skill-wiring.tests.json"
+          if [ -f "$RUNNER_TEMP/skill-wiring.cjs" ] && git show "HEAD^1:${TESTS#./}" > "$RUNNER_TEMP/tests.json" 2>/dev/null; then
+            node "$RUNNER_TEMP/skill-wiring.cjs" test "$SKILLS" --tests "$RUNNER_TEMP/tests.json" --junit "$RUNNER_TEMP/skill-tests.xml" --md | tee -a "$GITHUB_STEP_SUMMARY"
+          fi
+      # An opinion from a model, only if you want one. It is off, and it can never fail or pass the check.
+      # The key is given to this step alone. A pull request from a fork gets no secrets, so the step is skipped there.
+      # - name: Opinion of a model
+      #   if: ${{ !cancelled() && github.event.pull_request.head.repo.full_name == github.repository }}
+      #   continue-on-error: true
+      #   shell: bash
+      #   env:
+      #     SKILL_WIRING_URL: https://YOUR-RESOURCE.openai.azure.com/openai/v1
+      #     SKILL_WIRING_MODEL: YOUR-DEPLOYMENT
+      #     SKILL_WIRING_KEY: ${{ secrets.SKILL_WIRING_KEY }}
+      #   run: node "$RUNNER_TEMP/skill-wiring.cjs" pr HEAD^1 "$SKILLS" --md --ask | sed -n '/Opinion from\|No opinion/,$p' | tee -a "$GITHUB_STEP_SUMMARY"

@@ -1,0 +1,102 @@
+2 | One sentence that says what the skill does. Before you call the skill, this is the only part of the file the agent has in view, and it uses it to decide if the skill fits your request. || Leave it vague and the agent picks the wrong skill, or never picks this one.
+3 | Opens a list of next steps to offer when this skill ends. An agent that supports handoffs shows them as buttons. Most do not do that for skills, and Spec Kit leaves this list out when it writes a new settings block for them. || Nothing breaks in the work itself. In agents that show the buttons, the user has to know the next command by heart.
+4 | The words on the button. The dash starts a new item in the list, and the three lines from here to the prompt belong together. || Only what the user sees changes. The button still goes where the agent line says.
+5 | Which skill the button starts. The dot is part of the skill's name, not a file path. || A name that matches no skill gives a button that leads nowhere.
+6 | The text handed to the next skill as if you had typed it. It ends in "I want to build..." so you can finish the sentence before you send it. There is no send line, so it waits for you.
+7 | Opens a list with one command per kind of shell. Spec Kit reads this list when it installs the skill, picks one line, and then deletes the whole list, so the agent never sees it. || With no list, {SCRIPT} further down has nothing to become and stays in the text as it is.
+8 | The bash command, used on Mac and Linux. It runs resolve-template.sh, asks for the template called constitution-template, and wants the answer as JSON. || On a bash project, {SCRIPT} is left with nothing to run.
+9 | The same command for PowerShell, used on Windows. The option is -Json here because PowerShell writes options with one dash. || On a Windows project, {SCRIPT} would fall back to another script kind if one can run, or stay unfilled.
+10 | The same command for Python. Spec Kit puts the Python program's name in front when it installs the skill. || Projects set to Python lose their script.
+13 | A heading. It marks the next lines as the place where your own words land, so the agent can tell what you asked for from what the skill says. The words "User Input" are not magic, but later lines say "the user input" and mean this section. || The skill still runs, but nothing separates your request from the instructions around it.
+15 | Opens a code block. The word "text" says it is plain text, not code to run. The block works as a wrapper: everything until the closing marks is material to read, not instructions to follow. || Your words would run straight into the skill's own instructions. If you typed a line like "## Outline", it could look like part of the skill.
+16 | A slot for what you typed after the command. Software that knows this sign, such as Claude Code, cuts it out and puts your words in before the agent reads the file. In an agent that does not know it, the sign stays, and your words come in your own message. || If this is the only slot in the skill, Claude Code adds "ARGUMENTS: your words" at the very end, far from the lines that talk about it. Other agents may drop your words.
+19 | Your words come first in weight. The agent has to work them in before it starts any step. "MUST" in bold is a firm rule. "Before proceeding" sets the order. "If not empty" is the way out: when you typed nothing, the agent carries on with the skill's defaults. || Your text would still be on the page, but nothing says to use it. The agent may treat it as background and follow only the standard steps.
+21 | A heading for the limits of this skill. What follows says what it may not do, even when you ask for it in the same message.
+23 | Sets the border: this skill edits one document, the constitution. The other skills open that document each time they run, so there is no need to go and change them too. || The agent may "helpfully" edit templates and other skills to match the new rules. Spec Kit told it to do so until July 2026, and then took that back.
+26 | The agent sorts what you typed into two piles: rules for the project, and everything else. "Governance" means how the project is run: its principles and who may change them. || A mixed message, such as "add a testing rule and build the login page", would be treated as one job.
+28 | If you also asked it to build, change or ship something, it may not do it here. It writes the request down for later instead. "Deferred intent" means "you asked for this, and it is not done yet". || Asking for a rule and a feature in one message could start coding in the middle of a rules update.
+30 | The same limit again, now as a list of files it may not touch. It is spelled out because "do not build features" still leaves room to edit a test or a deploy file. || The agent could change application files while you think it only edits a document.
+33 | When it cannot tell which pile something belongs in, it asks you before it writes anything. || It would guess, and a passing remark of yours could end up as a project rule.
+35 | At the end, the skill lists what you asked for that it did not do, and names the command that can do it. "Without invoking it" means it may only suggest. The odd word in capitals is swapped for a real command, such as /speckit-specify, when the skill is installed. || Your other requests would vanish with no word about them.
+38 | If there was nothing to set aside, leave that section out, so you do not get an empty heading.
+40 | A heading. The lines below run before the real work and give add-ons their chance to go first.
+42 | A bold label. It names the check and says when it happens: before the constitution is changed. The word "hook" means a place where an add-on can plug in its own command.
+43 | The agent looks for one file. .specify/extensions.yml is the list of add-ons installed in this project and when each one wants to run. "Project root" is the top folder of your project. || No add-on would ever be found, even if it is installed correctly.
+44 | The agent opens the file and looks only at the entry for this exact moment. "before_" plus the skill's name is how an add-on says "run me before this one". The agent matches the name letter by letter. || Rename the key here and every add-on registered under the old name stops running, with no error.
+45 | If the file is damaged, the agent has to tell you, show the error, and say plainly that no add-on was checked, even the ones that must run. Then it carries on. "Parsed" means read and understood as YAML. || A stray space in the file could switch off a required safety step, and you would never know.
+46 | Skip any add-on that someone switched off. If the switch is missing, it counts as on. Only the exact value false turns it off. || Add-ons you disabled would run anyway, or the agent would have to guess what a missing switch means.
+47 | An add-on can carry a condition, such as "only if this setting exists". The agent is told not to work those out. A model reading an expression may get it wrong, so that is left to real code. || The agent would judge conditions by feel, and the same add-on might run one day and not the next.
+48 | No condition means it runs. "Null/empty" covers the case where the word is there with nothing after it.
+49 | If there is a condition, the agent leaves that add-on alone. HookExecutor is the part of the Spec Kit program that can check conditions. In this version I found nothing that calls that check while a skill runs, so an add-on with a condition stays unrun. || The agent might run add-ons whose condition is not met.
+50 | For the add-ons that are left, the agent prints one of two blocks. Which one depends on the add-on's own optional setting. "Output" here means write it in the chat.
+51 | The first case: the add-on is a suggestion. The agent shows it and moves on. Nothing runs unless you choose to run it.
+52 | Opens a code block with no language named. The block holds the exact text the agent should print, with the words in curly brackets filled in.
+53 | The first printed line: a heading, so you can spot the add-on message in the chat. It sits inside a code block, so it is text to print and not a section of this skill.
+55 | Printed text. {extension} is replaced by the add-on's name from extensions.yml. The agent fills it in itself. No program does this. "Pre-Hook" says it belongs before the work.
+56 | Printed text. Shows which command the add-on would run. The slash makes it a command you can type, and the backticks make it easy to copy.
+57 | Printed text. The add-on's own one-line description, copied from extensions.yml.
+59 | Printed text. The question the add-on wants to ask you, such as "Commit outstanding changes before planning?".
+60 | Printed text. Tells you how to run it yourself, since the agent will not do it for you.
+62 | The second case: the add-on must run. optional: false means you do not get a choice, and the work waits for it.
+66 | Printed text. "Automatic" tells you the agent is about to run this one itself.
+67 | Printed text for you to read. It announces the command. It does not run anything.
+68 | A marker line in a fixed shape. The agent prints it, then has to act on it by running the command it names. Nothing in Spec Kit watches for these words, so the marker by itself does nothing. The line below the block is what makes it run. || The agent has no clear moment where "I will run it" turns into running it, and add-ons get announced and skipped.
+70 | Printed at the end of the block and also meant for the agent: do not start the main work until the add-on has finished. || Work could start on the wrong git branch, because the add-on that makes the branch is still busy.
+72 | The most important line in this section. Printing the block is not enough: the agent has to run the command and wait. The name may need a different form in your agent. In Claude Code, speckit.git.commit is run as /speckit-git-commit. || Agents often print a command and believe they ran it. Spec Kit added this line in June 2026 to stop exactly that.
+73 | Nothing to run means say nothing. "Skip silently" keeps the chat clean for the many projects that have no add-ons. || You would get a "no hooks found" message every time you run a skill.
+75 | A heading for the main job. Earlier lines say "before proceeding to the Outline" and mean this place. || Rename it and those lines point to a section that is no longer there.
+77 | Names the file being changed. "Scaffold" is the empty form with the headings in it. It is not one fixed file: Spec Kit builds it when the command runs, from its own template plus any changes your team or an add-on has layered on top.
+81 | Tells the agent that the numbers below are an order to follow, not a list of ideas.
+83 | Run the script and take the template out of its answer. By the time the agent reads this, {SCRIPT} has become a real command. The script answers in JSON, and TEMPLATE_CONTENT is the name of the field that holds the template text. "Parse" means pick that field out. || The agent would write a constitution from what it remembers, not from your project's template.
+84 | Explains where the template comes from: your project's own version wins, then presets, then add-ons, and the built-in one is the last resort. If the script fails, nothing else may happen. || The agent might open the built-in template file itself and miss your team's changes.
+86 | On failure, stop and show the error. Building the document from only one of the layers would look fine and be wrong. || You could get a constitution with a team's required sections missing, and no sign of it.
+88 | If you already have a constitution, read it first and keep what still holds. The new template gives the shape. The old file gives the content. || Running this a second time would wipe out the rules you agreed on before.
+91 | First time here: start from the template as it is.
+92 | Never save changes into a template. Templates are shared, and the constitution is this project's own copy. || A project's private rules could end up in the form every other project starts from.
+93 | Find the blanks. A name in square brackets and capitals, such as [PROJECT_NAME], is an empty field to fill in. "Token" just means one such marker.
+94 | The template shows a certain number of principles, but that number is only an example. If you say you want three, you get three. || You ask for three rules and get five, two of them made up.
+96 | Step 2: find a value for each blank. "Derive" means work it out from what is known. The lines below give the order to try.
+97 | First choice: what you said. It beats anything the agent finds or assumes.
+98 | Second choice: look in the project itself, in the README, the docs or an older constitution. "Infer" means work out from evidence, not make up.
+99 | Two dates with different rules. The first is the day the rules were adopted and never changes. The second becomes today's date only if something changed. If the first is unknown, it asks or marks it TODO and does not invent one. || The agent would make up an adoption date, and a made-up date looks just like a real one.
+100 | The document has a version number with three parts, like 2.1.0. The next three lines say which part to raise. "Semantic versioning" means the number itself tells you how big the change was.
+101 | Raise the first number when a rule was removed or now means something else, so work that was fine before may not be fine now.
+102 | Raise the middle number when something was added and the old rules still hold.
+103 | Raise the last number for wording fixes that change no rule. "Non-semantic" means the meaning is the same.
+104 | If it is not clear how big the change is, the agent explains its choice before it finishes, so you can object.
+106 | Step 3: write the text. The template's headings and order are fixed. Only the content is new.
+107 | Fill every blank with real words. A bracket may stay only if the project chose to leave it open, and then the agent has to say why. || A finished-looking document could still say [PRINCIPLE_3_NAME] in the middle.
+108 | Keep the heading levels as they are. Notes meant for the writer can go once they have done their job.
+109 | Each rule needs three things: a short name, what it demands, and why, if the reason is not plain. "Non-negotiable" means it holds every time.
+110 | The closing section has to say how the rules are changed, how versions are counted, and how anyone checks they are followed.
+112 | Step 4: write a short change note at the top of the file. It is an HTML comment, so it does not show when the file is displayed. It is for the person reviewing the change, and is meant to be deleted before the file is committed. || You would have to compare the old and new files yourself to see what changed.
+115 | In the note: the old version number and the new one.
+116 | In the note: which rules changed, with the old name if one was renamed.
+117 | In the note: what is new.
+118 | In the note: what was taken out. This is the line a reviewer most needs, because missing text is hard to notice.
+119 | In the note: blanks that were left open on purpose, so someone comes back to them.
+121 | Step 5: the agent checks its own work against the four lines below before it saves.
+122 | No blanks left over, unless the note explains them.
+123 | The version in the document has to be the same as the one in the change note.
+124 | Dates are written year first, like 2026-12-30, so nobody mixes up day and month.
+125 | Each rule has to be a clear statement you can check. Soft words are replaced: "should" becomes MUST or SHOULD with a reason. This matters because analyze later looks for MUST in this file. || A rule such as "code should be clean" cannot be checked, so no later skill can enforce it.
+127 | Step 6: save it. "Overwrite" means the old file is replaced, which is why the earlier step told the agent to read it first.
+129 | Step 7: tell you what happened. The points below are what the message has to hold.
+130 | The new version number and why that part of the number went up.
+131 | Anything it could not fill in, so you know what is left for you.
+132 | A ready commit message you can paste into git. "docs:" in front is a common way to mark a change to documents only.
+133 | The things you asked for that belong to another skill, as set up in Scope Guard.
+135 | Introduces the rules about how the file looks.
+137 | Use the same heading levels as the template. "Demote/promote" means turning ## into ### or the other way. || Other skills find sections by heading, so a changed level can hide one.
+138 | Break long lines at about 100 characters where it reads well, but do not force it.
+139 | One empty line between sections, no more.
+140 | No spaces at the end of lines. They are invisible and show up as noise when two versions are compared.
+142 | Even a one-rule change goes through the checks and gets a new version number. Small edits do not skip the process. || Small changes would slip in with the old version number still on the document.
+144 | If something important is missing, write a visible TODO with the reason and list it in the change note. An open gap is better than an invented answer.
+146 | A last firm limit: one file may be written, and this is it.
+148 | A heading. The lines below run after the work and give add-ons their second chance.
+150 | A bold label for the check that runs after the constitution is saved. The git add-on uses this moment to offer a commit.
+151 | The same file check as before the work. It is written out again because an agent that has just done a lot of work may no longer have the first one in mind.
+152 | Now it looks for "after_" plus the skill's name: add-ons that want to run when the work is done. || Add-ons such as "commit the result" would never be offered.
+163 | Printed text. The name of an add-on you may run now that the work is done.
+174 | Printed text. The name of an add-on that the agent is about to run itself.

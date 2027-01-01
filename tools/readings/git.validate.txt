@@ -1,0 +1,25 @@
+2 | Tells the agent what it does: check that the name of the current branch follows the rules.
+5 | The title.
+7 | The job. It only checks, and changes nothing.
+12 | No git: warn, and skip the check.
+14 | The exact warning to print.
+17 | A heading for the rules.
+19 | First find out which branch you are on.
+22 | Asks git for the short name of the current branch.
+25 | The last part of the name has to start in one of the two ways below.
+27 | With a number of three digits or more and a dash. The odd text is a "regular expression", a way to describe a pattern: [0-9] is any digit and {3,} means three or more.
+28 | With date and time: eight digits, a dash, six digits, a dash.
+32 | What to do when the name is right.
+33 | Print this line with the name of the branch.
+34 | Then look if there is a folder with the same number.
+35 | For numbers: a folder that starts with that number. The * means "anything".
+36 | For date and time: a folder that starts with the same date and time.
+37 | Found: print this line.
+38 | Not found: print this warning. It is not an error.
+40 | What to do when the name is wrong.
+41 | Print this line with the name of the branch.
+42 | Print this line, which shows how it should look.
+46 | What to do when there is no git.
+47 | Look at a setting called SPECIFY_FEATURE. Projects without git can name the current feature there.
+48 | If it is set, check that name against the same rules.
+49 | If it is not, skip the check, with a warning.

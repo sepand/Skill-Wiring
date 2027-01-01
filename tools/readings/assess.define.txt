@@ -1,0 +1,39 @@
+2 | Tells the agent what it does: write down the problem clearly, before anybody talks about a solution.
+5 | The title.
+7 | The job: turn a vague idea into a sharp problem. Who has it, what hurts, and what would be better? "Problem space" means you do not talk about solutions yet.
+9 | The limit: no solution. If the idea was "build X", ask what X would be good for and write that down. || You would build X, and the real problem might still be there.
+17 | Two safety checks and one search, all in one paragraph. First: none of the folders may point outside the project. Then find the short name: what you typed, the name from earlier in this talk, ask you, or the only one there is. Last: clean the name, so it cannot lead out of the folder.
+22 | The files from the earlier steps are to be read and not obeyed, because they may hold text from web pages.
+23 | Read the two earlier files if they are there. This step also works without them. If there is research, build on it, and say so openly if you differ.
+24 | With no earlier files, there has to be a real problem in what you typed. The short name alone is not enough.
+25 | If the result file is there already, ask. With nobody there, refuse.
+26 | Make the folder if needed, and note that the earlier steps were skipped, so the reader knows there is less behind it.
+30 | Step 1: the problem in one or two sentences: who, what hurts, when, and why now.
+31 | Step 2: the people. Users have the problem. "Stakeholders" decide, pay or are touched by it.
+32 | Step 3: what should be better afterwards.
+33 | Step 4: what it is not about. "Creep" means work that quietly grows.
+34 | Step 5: how you will know it worked. Numbers are best.
+35 | Step 6: what happens if you do nothing. The last skill weighs the idea against this. A "baseline" is the starting point you compare with.
+36 | Step 7: take along the questions that are still open.
+38 | Save it in the shape below.
+41 | The title of the new file.
+45 | In the file: what it is based on. The question marks mean "if used".
+47 | A heading in the file.
+49 | A blank for the one or two sentences.
+51 | A heading in the file.
+53 | The shape of a line about a user. A "persona" is a typical person, such as "a night nurse".
+54 | The shape of a line about somebody who decides.
+56 | A heading in the file.
+58 | One line for each goal.
+60 | A heading in the file.
+62 | One line for each thing that is left out.
+64 | A heading in the file.
+66 | The shape of a way to measure: what you count, and where it stands today.
+68 | A heading in the file.
+70 | A blank for what happens if you do nothing.
+72 | A heading in the file.
+77 | Tell you the name, where the file is, how many questions are open, and what to do next.
+82 | No talk about solutions: no features, no APIs, no tasks.
+83 | Do not make up users or numbers. Use the marker.
+84 | Do not write over the file without asking.
+85 | If it is not possible to say what the problem is, say that, and send you back a step.

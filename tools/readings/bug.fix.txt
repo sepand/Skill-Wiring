@@ -1,0 +1,61 @@
+2 | Tells the agent what it does: carry out the fix that was suggested and write down what changed.
+5 | The title.
+7 | The job: make the fix from the report, and write a report about it. It only works if there is a report first.
+15 | What you typed should say which bug. The forms below are all fine.
+17 | The short name, in one of three ways.
+18 | A path with the name in it.
+19 | Nothing at all. Then it looks for the name itself.
+23 | Try the ways below from top to bottom and stop at the first that works.
+25 | First: the name you typed. In the finished skill, $ARGUMENTS is replaced by your words right here in this sentence too.
+26 | Second: the name from the assess skill in this same talk, if its report is really there. "Fall through" means go on to the next way.
+27 | Third: look in the folders. If there is just one report, take that one.
+28 | Fourth: there is more than one. "Disambiguate" means find out which one is meant.
+29 | Show you the list and ask.
+30 | Nobody there: stop and show the list. Do not guess. || It could change your code for the wrong bug.
+32 | From here on, BUG_SLUG and BUG_DIR stand for the name and the folder. Say how you found it, so you can object.
+36 | The report has to be there. If it is not, stop and send you to assess.
+37 | If there is a fix report already, ask you. With nobody there, refuse.
+38 | Read the whole report. The four sections named here say what is agreed. "Contract" means: do this, and no more. || It would make its own idea of the fix.
+44 | A bold label for the add-on check that runs before the code is changed.
+79 | Step 1: say what you are going to do.
+80 | Three to six points: what will change and where.
+81 | If the report says it is not a bug, stop. There is nothing to fix.
+82 | If it is only probably a bug and questions are open, ask you first. With nobody there, stop.
+84 | Step 2: make the change.
+85 | Change only the files in the report. If you really need another one, say so in the fix report. "Scope" is how far the work goes.
+86 | Add the tests from the report, so it cannot come back without somebody noticing.
+87 | As small as possible. Do not tidy up other things, and add no new packages. || A small fix would turn into a big change that nobody can check.
+88 | If the report turns out to be wrong, stop changing code, write down what you found, and send you back to assess. || It would try one thing after another until the error is gone, and you would not know why.
+90 | Step 3: try it out.
+91 | Run the tests for what you changed, and keep the result.
+92 | Ask before you run tests that delete things or use the network.
+94 | Step 4: write the fix report.
+96 | Save it in the shape below.
+99 | The title of the new file.
+102 | In the file: the date of the fix.
+103 | In the file: a link to the first report. ./ means "in this same folder".
+104 | In the file: was it done, done in part, or not done?
+106 | A heading in the file.
+108 | A blank for what changed and why.
+110 | A heading in the file.
+112 | The column names of the table with changes.
+114 | A sample row for a code file.
+115 | A sample row for a test file.
+117 | A heading in the file. It may be left out.
+119 | A blank for the most important pieces. A "hunk" is one piece of a change.
+121 | A heading in the file.
+123 | The shape of a line about a test: file, name of the test, and what it makes sure of.
+125 | A heading in the file.
+127 | In the file: what was run, and how it went.
+128 | In the file: what somebody checked by hand.
+130 | A heading in the file. "Deviation" means it was done another way than planned.
+132 | A blank for what was done another way, and why.
+134 | A heading in the file.
+136 | One line for each thing to do later.
+179 | The name, and where the fix report is.
+180 | Was it done, done in part, or not done?
+181 | What to do next: run the test skill with this name.
+185 | Change nothing outside the project.
+186 | Do not change the first report, even if it is wrong. Write that in the fix report. || You could no longer see what was agreed at the start.
+187 | Delete no files, unless the report says so.
+188 | Do not write over a fix report without asking.

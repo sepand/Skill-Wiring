@@ -1,0 +1,74 @@
+2 | Tells the agent when to use it: after the building, to see what is still missing. It looks at the code, compares it with the documents and adds the missing work to the task list.
+19 | A bold label for the add-on check that runs before the comparison.
+59 | The whole job in one paragraph. Look at what the documents ask for, look at what the code does, and write each difference as a new task at the bottom of tasks.md. Only the three documents count as the wish. "Traceable" means every new task says where it comes from. It may only run after implement has run. || Run too early, it would list everything as missing.
+68 | It does not look at what changed since yesterday. It only compares the code as it is now with what was asked. "Diff" means a list of changes between two versions.
+73 | The main limit: it may only add, and only in one file. "Append" means put at the end. The three points below are what it may not do.
+76 | It may not change what was asked for. || It could "solve" a gap by lowering the demand.
+77 | It may not touch tasks that are already there, not even its own from an earlier run.
+79 | It may not write code. That is what implement is for.
+82 | If nothing is missing, the file has to stay exactly the same, down to the last character, with no empty heading added. || Every clean run would leave a trace, and you could not tell from git that nothing was wrong.
+85 | The project's rules win here too. Code that breaks a MUST is the most serious thing it can find. If the constitution was never filled in, skip this part and do not fail.
+92 | A heading: step 1, get the files.
+94 | Run the script once and take the feature's folder and the list of documents from its answer. Then work out the full paths below.
+99 | CONSTITUTION is short for the path of the project's rules, if there are any.
+100 | If one of the three documents is missing, stop, and name the command that makes it. Do not print half a result. The end is a tip for text with an apostrophe in a shell command.
+111 | The numbered requirements.
+112 | The success points, but only those that need building. Leave out goals you can only see after release. A "KPI" is a business number, such as sales.
+114 | Who does what, with the situations that show it works.
+119 | The chosen build and tools.
+121 | The phases, and the files the plan says will be made or changed.
+126 | The task numbers, needed to know which number comes next.
+127 | What each task says, its phase and its files.
+129 | What to take from the project's rules, if they were filled in.
+131 | The names of the rules, with their MUST and SHOULD sentences.
+133 | A heading: step 3, list everything that was asked for.
+135 | The agent makes these lists for itself. It should not print whole files.
+137 | One fixed name for each thing asked. US1/AC2 means user story 1, acceptance point 2. Choices in the plan and rules of the project count as well, if they ask for something to be built.
+140 | Decide which code to look at: the files the documents name, plus a search for the words they use. Go no further than that. || It would wander through the whole project and report things that have nothing to do with this feature.
+145 | A heading: step 4, compare.
+147 | Check every task again, even the ticked ones. A tick is a claim and not a proof. Look for what is missing, and also for code that goes against the wish or does more than was asked. || Work that was ticked and never finished would slip through. This line is the reason the skill is useful.
+153 | Look at the code for each point, and write something down only if there is a gap. Each gap gets one of the four kinds below.
+156 | Kind one: it is not there at all.
+157 | Kind two: a part of it is there.
+159 | Kind three: the code does something that goes against what was asked.
+161 | Kind four: the code does something nobody asked for. It does not remove it. It adds a task for somebody to look at it.
+165 | What to write down for each gap: a number, where it comes from, its kind, how serious it is, and a short text that says what was seen and where. || Without what was seen, you would have to believe it.
+168 | A label for two special cases.
+170 | Hardly any code yet: list everything as missing, and do not treat it as an error.
+172 | Nothing missing: go to the second half of step 7.
+174 | A heading: step 5, how serious is each gap?
+176 | The most serious: it breaks a project rule, or a basic part of the most important story is missing.
+178 | Serious: a main requirement is missing or half done.
+180 | Medium: a smaller requirement is half done, or there is extra code with no clear reason.
+182 | Small: loose ends.
+184 | A heading: step 6, show it to you first.
+186 | Print the overview before anything is written to a file. || You would only see the new tasks after they were in the list.
+188 | The title of the overview. It is text to print and not a section of this skill.
+190 | The column names of the table.
+192 | A sample row.
+194 | A title for the numbers.
+196 | How many requirements were checked.
+197 | How many choices in the plan were checked.
+198 | How many project rules were checked, or a note that there were none.
+199 | How many gaps of each kind.
+200 | How many of each level.
+202 | A heading: step 7, add the tasks or say that all is done.
+204 | Case one: there is something to do. "Outcome" is the name of the result, and step 8 uses it.
+206 | Add at the very end of the file. The numbered lines below are the exact rules. They matter because implement reads the same file.
+208 | Find the highest task number and the highest phase, and go on from there. M and N are names for those two numbers.
+210 | One new heading, with the next phase number.
+211 | One line for each gap, most serious first. T{M+1:03d} is written like code. It means: the highest number plus one, filled with zeros to three digits, such as T042. || Two tasks could get the same number.
+215 | The shape of such a line: box, number, what to do, where it comes from, and the kind of gap.
+218 | What to put in the place of source-ref: the number of the requirement, story, choice or rule.
+221 | The four allowed words for the kind of gap.
+223 | Broken project rules come first in the list and carry the word CRITICAL.
+225 | Never use a number twice. If there was an earlier round, put a new section below it and leave the old one alone.
+228 | Case two: there is nothing to do.
+230 | Leave the file alone, without even an empty heading.
+231 | Print this exact sentence.
+232 | Say how much was checked, so that "all done" means something.
+234 | A heading: step 8, what to do now.
+236 | If tasks were added: say how many and where, and point to implement. Running converge again afterwards should find less.
+239 | If all is done: go on to a review or a pull request.
+244 | Once the result is out, look for the add-on list.
+252 | Say the result first and only then list the add-ons, so you can decide if you want to run them.

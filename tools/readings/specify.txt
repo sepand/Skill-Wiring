@@ -1,0 +1,206 @@
+2 | One sentence that tells the agent when this skill fits: when you describe a feature in everyday words and want a written spec. It is the only part of the file in view until the skill starts.
+4 | The words on a button shown at the end, in agents that support handoffs. Agents without them get nothing from this line.
+5 | The button starts the plan skill.
+6 | The text handed to plan. It stops at "I am building with..." so you can add your tech stack before you send it.
+7 | A second button, for when the spec still has open questions.
+8 | This button starts the clarify skill.
+9 | The text handed to clarify when you press the button.
+10 | Send the text right away, without waiting for you to press enter. Leave this line out and the text is only filled in, ready for you to edit.
+12 | The bash command. It asks the template script for the spec template and wants the answer as JSON.
+13 | The PowerShell version of the same command, for Windows.
+14 | The Python version of the same command.
+27 | A bold label for the add-on check that runs before the spec is written. The git add-on uses this moment to make a branch.
+62 | Tells the agent where your feature description is: it is whatever you typed after the command. {ARGS} is an older way to write $ARGUMENTS and is swapped the same way. In some agents the swap may not happen and the agent sees the bare word, so this line says: look in the conversation, do not ask again. || The agent may see an unfilled slot, think you gave no description, and ask for it twice.
+64 | Introduces the numbered steps. They run in order.
+66 | Step 1: turn the description into a name of 2 to 4 words. It is used for the folder.
+67 | Pick the words that carry the meaning and drop the rest, such as "I want to".
+68 | Two to four words, no more. The number keeps folder names short.
+69 | Start with a verb when it reads well: add-user-auth and not user-auth-adding.
+70 | Leave known short forms alone. OAuth2 should not turn into o-auth-2.
+71 | A teammate should know what the folder holds just by reading its name.
+72 | Introduces samples. The agent copies the pattern, not the names.
+73 | A sample: your sentence on the left, the name it should give on the right. "I want to add" is dropped.
+74 | A sample that keeps the technical term OAuth2.
+75 | A sample that turns "a dashboard for analytics" around into a shorter name.
+76 | A sample for a fix. The verb comes first.
+78 | Step 2 is about the git branch. "Via hook" means this skill does not make the branch itself. An add-on does, if one is installed.
+80 | If the git add-on already ran, it made the branch and answered with its name and number. The agent keeps those in mind, but may not use them to name the folder. || The agent might copy the branch name onto the folder, and later skills would look in the wrong place.
+82 | If you asked for an exact branch name, it goes to the add-on unchanged, with no number added in front.
+84 | Step 3: make the folder where everything about this feature will live.
+86 | Specs go in the specs/ folder. SPECIFY_FEATURE_DIRECTORY is a name for "the folder of this feature". You can set it yourself to put the folder somewhere else.
+88 | A bold label. The numbered lines below are tried from top to bottom, and the first one that works decides.
+89 | First: if you gave a folder, use exactly that. An "environment variable" is a value set in your terminal before the agent starts.
+90 | Otherwise the agent makes the name up itself, inside specs/.
+91 | Look in the project's setup file to see how folders are numbered. The setting has a new name and an old one. "Deprecated" means the old one still works but is on its way out.
+92 | With "timestamp", the folder starts with the date and time, such as 20260319-143022. Good for teams, since two people never get the same number.
+93 | With "sequential", or no setting at all, the folder gets the next free number: 001, 002, 003. The agent has to look at the folders that exist to find it. || Two features could end up with the same number.
+94 | Join the two parts with a dash: number first, short name second.
+95 | From here on, SPECIFY_FEATURE_DIRECTORY stands for this full path. It is a name the agent remembers, not a real variable.
+96 | If the old setting name was used, print one warning line. The exact words are given so that it always looks the same.
+98 | A bold label for the part that writes to disk.
+99 | Run the script and take the spec template out of its answer. "Resolver" is the script that stacks your team's version, presets and add-ons on top of the built-in template. Append, prepend and wrap are ways a layer can add text after, before or around it. If it fails, stop. || The agent would write a spec from memory, in a shape the later skills may not recognise.
+100 | A shell command that makes the folder. -p means make any missing parent folders too, and do not complain if it is there already. The agent has to put the real path in place of the name.
+101 | Save the template as spec.md first, then fill it in. Copying the template file from disk is not allowed, because the real template may be put together from several files and no single one is complete.
+102 | SPEC_FILE is now short for the path of spec.md. Step 7 uses the name.
+103 | Save the folder's path in a small file. "Persist" means write it down so it is still there next time. This file is how plan, tasks and implement find the feature. || The next skill would not know which feature you are working on.
+104 | Opens a code block with a sample file. "json" tells the agent the format to write.
+105 | The start of the sample file.
+106 | The one entry in the file. The part in angle brackets is a blank to fill with the real path.
+107 | The end of the sample file.
+109 | A warning: write the real path, such as specs/003-user-auth, not the name in capitals. It also gives the reason: the next skills read this file, so they do not have to guess from the branch name. || A file that literally says SPECIFY_FEATURE_DIRECTORY would send every later skill to a folder that does not exist.
+112 | Marks the next three lines as easy to get wrong.
+113 | One run, one feature. If you describe two, they do not get two folders in one go. || Two half-finished specs, and only the last one is recorded as the current feature.
+114 | The folder and the branch may have the same name, but nothing depends on it.
+115 | This skill makes the folder and the file. The add-on only makes the branch. That way it works the same with no add-ons at all.
+117 | Step 4: look at the template's headings to know which sections have to be filled.
+119 | Step 5: read the project's rules if that file is there. "IF EXISTS" means carry on without a word if it is not. When Spec Kit installs the skill, the path becomes .specify/memory/constitution.md. || Specs could ignore the rules you set with the constitution skill.
+121 | Step 6 has its own small steps inside. They work through the description.
+122 | Take what you typed and read it as the feature description. "Arguments" means the words after the command.
+123 | If you typed nothing, stop with this message. "ERROR" here is a word for the agent, not a program crash: say this and do not go on. || It would invent a feature.
+124 | Pull out the main ideas.
+125 | Four things to look for: who uses it, what they do, what information is involved, and what limits there are.
+126 | What to do where your description is not clear.
+127 | Guess sensibly first. The agent fills small gaps with what is normal for this kind of product.
+128 | Leave a marker in the spec only if one of the next three lines is true. The shape matters: the clarify and plan skills search for the words NEEDS CLARIFICATION. || A different wording would not be found later, and the open question would be forgotten.
+129 | Reason one: the answer changes how big the feature is or how it feels to use.
+130 | Reason two: it can be read in more than one way, and each way leads somewhere else.
+131 | Reason three: there is no sensible usual answer.
+132 | At most three markers in the whole spec. The number pushes the agent to decide the small things itself. || You could get a spec that is mostly questions.
+133 | If there are more than three, this is the order to keep them in. ">" means "comes before".
+134 | Fill in the section that tells how people will use the feature.
+135 | If the agent cannot tell who does what, it stops with this message and does not make up a story.
+136 | Write what the system has to do, one point at a time.
+137 | You must be able to check each point. "Works well" cannot be checked. "Shows an error when the password is wrong" can.
+138 | Fill small gaps with normal choices, and write each one in the Assumptions section so you can object.
+139 | Now write how you will know the feature succeeded.
+140 | The result has to be a number or a clear fact, and may not name a tool. "Technology-agnostic" means it stays true whatever you build it with.
+141 | Use both kinds: numbers, such as time and volume, and how people judge it, such as whether they finish the task.
+142 | You must be able to check each result without knowing how the code works.
+143 | List the things the feature keeps track of, such as an order or a user. "If data involved" means skip it when there are none.
+144 | The small steps are done. "Return: SUCCESS" is borrowed from programming and only means: go on to step 7.
+146 | Step 7: write the finished text into spec.md. Keep the template's sections and their order. || Later skills look for these headings, so a reshuffled spec is harder for them to read.
+148 | Step 8: the agent marks its own work against a list. "Validate" means check against rules.
+150 | Make the list as a file next to the spec, with the points shown below. The clarify and implement skills read this folder later.
+152 | Opens a code block holding a whole file to write. "markdown" is the format. The headings inside belong to that new file, not to this skill.
+153 | The new file's title. [FEATURE NAME] is a blank to fill.
+155 | In the new file: says what the list is for.
+156 | In the new file: today's date goes here.
+157 | In the new file: a link back to the spec it checks.
+159 | A heading in the new file. The first group is about how the spec is written.
+161 | A box to tick. The spec may not name languages, frameworks or APIs. That is the plan's job.
+162 | A box to tick. The spec should say what people get out of it.
+163 | A box to tick. Someone who does not write code should be able to read it.
+164 | A box to tick. No required section may be empty.
+166 | A heading in the new file. The second group is about whether anything is missing.
+168 | A box to tick. This is the only one that can stay open while the agent waits for your answers.
+169 | A box to tick. Each requirement can be checked and can only be read one way.
+170 | A box to tick. Each success point holds a number or a clear fact.
+171 | A box to tick. No success point names a tool or a framework.
+172 | A box to tick. Every way of using the feature says what should happen.
+173 | A box to tick. The odd cases are listed, such as empty input or a lost connection.
+174 | A box to tick. It is clear what is not part of this feature.
+175 | A box to tick. What it depends on and what was assumed is written down.
+177 | A heading in the new file. The last group asks if it is ready for planning.
+179 | A box to tick. Every requirement says how you will know it is met.
+180 | A box to tick. The main ways people will use it are covered.
+181 | A box to tick. Building this spec would really lead to the results it promises.
+182 | A box to tick. The first point once more, because technical detail creeps in while writing.
+184 | A heading in the new file, for remarks.
+186 | A note in the new file: fix the open boxes before you go on to clarify or plan. The two words in capitals become real command names when the skill is installed.
+189 | Now read the spec against each point.
+190 | Give each point a plain yes or no.
+191 | For each no, say what is wrong and quote the sentence. The quote stops the agent from giving vague marks.
+193 | What to do with the marks. There are three cases.
+195 | Case one: everything passes, so tick the list off and go to the add-ons that run after the work.
+197 | Case two: something fails, and it is not just an open question.
+198 | Name what failed.
+199 | Fix the spec, one problem at a time.
+200 | Check again, up to three rounds. "Iteration" means one round. || The agent could keep polishing and never finish.
+201 | After three rounds, write down what still fails and warn you. It may not claim that all is well.
+203 | Case three: the spec still holds open questions for you.
+204 | Collect every marker from the spec.
+205 | Count them again. With more than three, keep the most important three and decide the rest itself.
+206 | Ask you, in the exact layout shown below.
+209 | The layout of one question. [N] is its number and [Topic] a short title.
+211 | The layout: quote the part of the spec that is unclear, so you can see why it is asked.
+213 | The layout: the question itself, taken from the marker.
+215 | The layout: a label above the table of answers.
+217 | The table's column names: the choice, the answer, and what it leads to.
+219 | One row for the first answer. The square brackets are blanks to fill.
+220 | One row for the second answer.
+221 | One row for the third answer.
+222 | The last row lets you write your own answer.
+224 | Shows you where to answer. "Wait" is also meant for the agent: it stops here.
+227 | "CRITICAL" gives this extra weight. A table with a missing dash or bar shows up as a jumble of symbols, and then you cannot read the choices.
+228 | Line the bars up.
+229 | Leave a space on each side of the text in a cell.
+230 | The line under the column names needs three dashes or more in each column, or it is not a table.
+231 | Check that it would show as a real table.
+232 | Call them Q1, Q2 and Q3, so you can answer by number.
+233 | Ask everything in one message, not one at a time. The clarify skill does the opposite.
+234 | Stop and wait for your answers. The example shows a short reply that is good enough.
+235 | Put each answer into the spec where its marker was, and remove the marker.
+236 | Then check the spec once more, because your answers may have changed it.
+238 | Keep the list up to date after every round, so the file shows the true state.
+240 | A heading. "Mandatory" means this section may not be skipped, though the add-ons in it can still be optional.
+242 | A firm order: add-ons first, then the final message. || Once an agent says "done", it tends to stop, and the add-ons after it never run.
+245 | No add-on list, or nothing in it for this moment: go straight to the final message.
+246 | Read the list and look only at the entry for this exact moment, after this skill's work.
+247 | If the list is damaged, say so, say that no add-on was checked, and go on to the final message.
+253 | The add-on must run. This version adds that the marker line has to be printed for every one of them, so none is dropped when there are several.
+274 | A heading for the last message. Earlier lines say "skip to the Completion Report" and mean this place.
+276 | The final message has to hold the points below.
+277 | Where the folder is.
+278 | Where the spec is.
+279 | How the check went, in short.
+280 | Whether you can go on, and with which command.
+282 | A reminder of who does what: the add-on makes the branch, and this skill makes the folder and the file.
+284 | A heading for general advice. It applies to every step above.
+286 | The spec says what people need and why they need it.
+287 | How it will be built stays out. That belongs in the plan. || A spec that already picks the database leaves the plan with nothing to weigh.
+288 | Write for the person who asked for the feature, not for the person who codes it.
+289 | Keep checklists out of the spec itself. "DO NOT" makes it a firm limit. The checklist skill makes them as files of their own.
+291 | A smaller heading, for rules about sections.
+293 | Required sections are filled every time.
+294 | Optional sections appear only when they matter for this feature.
+295 | If a section does not fit, delete it. "N/A" means "not applicable" and only adds noise.
+297 | A smaller heading. These points are meant for the agent as a writer.
+299 | Introduces the points below.
+301 | Fill gaps with what is normal, and do not ask about everything.
+302 | Write those guesses down, so they can be seen and corrected.
+303 | The limit of three again, with the three reasons that make a question worth asking. It is said twice because it is easy to forget.
+304 | Reason one again: it changes how big the feature is or how it feels to use.
+305 | Reason two again: more than one fair reading.
+306 | Reason three again: no usual answer to fall back on.
+307 | The order of importance again.
+308 | Read your own text like someone who has to test it. If you cannot tell when it passes, it is too vague.
+309 | Three topics where a question is often worth it.
+310 | What is in and what is out.
+311 | Who may do what.
+312 | Anything with legal or money risk. A wrong guess here is expensive, so asking is better.
+314 | The other side: things the agent should decide without asking you.
+316 | How long to keep data: do what is normal in this field.
+317 | How fast it should be: like an ordinary website or app.
+318 | What to do on errors: a clear message and a way to go on.
+319 | How people sign in: the usual way for web apps.
+320 | How systems talk to each other: whatever is usual for this kind of project.
+322 | A smaller heading, for the rules about success points.
+324 | Four tests that every success point has to pass.
+326 | It holds a number.
+327 | It names no tool.
+328 | It is about what people notice, not what happens inside the system.
+329 | You can check it without knowing how it was built.
+331 | Samples to copy.
+333 | Good, because you can time it and the user notices it.
+334 | Good, because it is a clear number that names no tool.
+335 | Good, because it says how often as well as how fast.
+336 | Good, because it compares before and after.
+338 | Samples of what not to write, each with the reason.
+340 | Bad: users do not see an API. The brackets give a better wording.
+341 | Bad: it talks about the database. TPS means transactions per second.
+342 | Bad: it names a framework.
+343 | Bad: it names a product.
+345 | A heading for the finish line. The agent checks these boxes before it says it is done.
+347 | Done means the spec is saved and checked.
+348 | Done means the add-ons have been dealt with. "Dispatched" means started. || Leaving this out makes it easier to forget the add-ons at the end.
+349 | Done means you have been told where things are and how the check went.

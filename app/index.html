@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Skill Wiring</title>
+<meta name="claude:search" content="A working tool for people who write agent skills (SKILL.md files, slash commands). It draws a picture and a wiring board of how skills, scripts, templates, files and your code connect, and what each skill checks against what, explains each part and every single line in plain words, shows which words software swaps before the agent reads them, and checks what an edit breaks as you type. Compares what Claude Code, Copilot, Codex, Gemini CLI, OpenCode and Cursor each get. Opens with GitHub Spec Kit loaded; load your own folder or zip. White and cobalt, like a component datasheet. Also known as a skill linter, skill map or skill change tester.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@600&display=swap">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<claude-header id="bar"><div id="tools">
+  <strong id="brand">Skill Wiring</strong>
+  <nav aria-label="Views"><a href="#map" id="tab-map">Map</a><a href="#health" id="tab-health">Health</a><a href="#read" id="tab-read">Read</a><a href="#words" id="tab-words">Words</a><a href="#control" id="tab-control">Controls</a><a href="#qa" id="tab-qa">QA</a><a href="#flow" id="tab-flow">Workflow</a></nav>
+  <button type="button" id="open-load">Load skills</button>
+</div></claude-header>
+<main id="main" tabindex="-1"><p class="wait" id="wait">Reading the Spec Kit skills...</p></main>
+<dialog id="load" aria-labelledby="load-h">
+  <form method="dialog"><button class="x" aria-label="Close">Close</button></form>
+  <h2 id="load-h">Load your own skills</h2>
+  <p>Pick a skill folder, a whole repo, or a .zip or .skill file, from any framework and for any agent. The files stay in this browser. Text goes to a model only when you press an Ask button.</p>
+  <div id="drop">
+    <label class="btn main">Choose a folder<input type="file" id="pick-dir" webkitdirectory multiple></label>
+    <label class="btn">Choose files or a zip<input type="file" id="pick-files" multiple></label>
+    <span>or drop them here</span>
+  </div>
+  <fieldset><legend>Where to put them</legend>
+    <label><input type="radio" name="where" id="where-new" value="new" checked> On their own</label>
+    <label><input type="radio" name="where" id="where-add" value="add"> On top of what is open now. Use this for an extension that plugs into Spec Kit.</label>
+  </fieldset>
+  <label for="paste">Or paste one SKILL.md</label>
+  <textarea id="paste" rows="5" spellcheck="false"></textarea>
+  <div class="row"><button type="button" class="btn" id="paste-go">Load the pasted skill</button></div>
+  <div class="row"><span>Or open an example</span><button type="button" class="btn" id="back-kit">Spec Kit</button><button type="button" class="btn" id="open-pstack">Lauren's pstack</button></div>
+  <p id="load-note" role="status"></p>
+</dialog>
+<dialog id="pull" aria-labelledby="pull-h">
+  <form method="dialog"><button class="x" aria-label="Close">Close</button></form>
+  <h2 id="pull-h">Check a pull request</h2>
+  <p>See what it adds, removes, changes and breaks in skills, hooks, scripts, permissions and plugin files.</p>
+  <div class="way"><label for="pull-link">Link of the pull request</label>
+    <input id="pull-link" type="url" inputmode="url" spellcheck="false" autocomplete="off" placeholder="https://github.com/owner/repo/pull/12">
+    <div id="pull-steps" aria-live="polite"></div></div>
+  <div class="way" id="pull-drop"><label for="pull-text">Its diff, or a change file from the command</label>
+    <textarea id="pull-text" rows="4" spellcheck="false" placeholder="Paste a diff, or drop the file here"></textarea>
+    <div class="row"><button type="button" class="btn main" id="pull-go">Check it</button><label class="btn">Choose a file<input type="file" id="pull-file" class="off"></label></div></div>
+  <details><summary>Or compare two versions of a folder</summary>
+    <div class="row"><label class="btn"><span>Before: a zip</span><input type="file" accept=".zip,.skill" id="pull-a" class="off"></label><label class="btn"><span>After: a zip</span><input type="file" accept=".zip,.skill" id="pull-b" class="off"></label></div></details>
+  <p id="pull-note" role="status"></p>
+</dialog>
+<div id="tip" role="tooltip" hidden></div>
+<script src="vendor/js-yaml.min.js"></script>
+<script src="agents.js"></script>
+<script src="lines.js"></script>
+<script src="frame.js"></script>
+<script src="control.js"></script>
+<script src="change.js"></script>
+<script src="prompts.js"></script>
+<script src="engine.js"></script>
+<script src="flow.js"></script>
+<script src="words.js"></script>
+<script src="health.js"></script>
+<script src="phrases-data.js"></script>
+<script src="phrases.js"></script>
+<script src="qa.js"></script>
+<script src="live.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

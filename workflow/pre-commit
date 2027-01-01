@@ -1,0 +1,4 @@
+#!/bin/sh
+# Put this in .git/hooks/pre-commit. It stops a commit that breaks a skill.
+# It looks at your files as they are now, also the ones you have not staged.
+exec node tools/skill-wiring.cjs pr HEAD .
