@@ -1,0 +1,39 @@
+2 | Tells the agent what it does: save the changes in git after another skill has finished.
+5 | The title.
+7 | The job. "Stage" means pick which changes go in. Here that is all of them.
+11 | A "hook" is a plug-in point. The other skills call this one before or after their own work. The six lines below are what happens then.
+13 | First: which moment is it? The name is made of before or after, and the skill's name.
+14 | Look in the settings file for the part about automatic commits.
+15 | Look for this exact moment. Each one can be on or off.
+16 | If this moment is not listed, use the general setting.
+17 | Choose how the commit message is made.
+18 | Only now, if it is switched on and something changed: add everything and commit. || "git add ." takes every changed file, also ones that have nothing to do with this feature. That is why it is off until you switch it on.
+20 | A heading for the two kinds of message.
+22 | Where to choose the kind.
+24 | "fixed" is the normal choice: the message from the settings, or a standard one.
+25 | "conventional": the agent looks at what changed and writes the message itself, in a common format such as "feat: add OAuth specification". It has to put the message in a file and pass the file's name.
+29 | Find out the moment, and then run the script.
+31 | The command on Mac and Linux. Angle brackets are blanks to fill. Square brackets may be left out.
+32 | The same command on Windows.
+34 | Put the real moment in the blank. Add a message of your own only in "conventional" mode, so look at the setting first.
+36 | A safety rule. The message is made from your files, and a file can hold characters that a shell would run as a command. So it goes through a file and never straight into the command line. || Text in a changed file could run a command on your computer. This is called command injection.
+37 | In "fixed" mode the moment is all it needs.
+39 | A heading for the settings.
+41 | Which file the sample below belongs to.
+43 | Opens a sample of the settings file. "yaml" is its format.
+44 | A comment in the sample. In YAML, everything after # is a note for people.
+45 | The comment goes on.
+46 | Which kind of message to use.
+48 | The part about automatic commits.
+49 | The general setting. It is off, so nothing is committed unless you ask for it.
+50 | One moment: after the specify skill.
+51 | For that moment it is on. This wins over the general setting.
+52 | The message for that moment.
+53 | Another moment: after the plan skill.
+54 | For that one it is off.
+55 | Its message is ready for when you switch it on.
+58 | A heading for what to do when something is missing. "Graceful degradation" means do less, but do not crash.
+60 | No git: skip it, with a warning.
+61 | No settings file: skip it. Off is the normal state.
+62 | Nothing changed: skip it and say so.
+63 | "conventional" is chosen but there is no message: stop with a clear error. It may not quietly use a standard message, because you asked for a real one.

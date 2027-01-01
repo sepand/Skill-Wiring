@@ -1,0 +1,111 @@
+2 | Tells the agent when to use it: the task list is ready and you want it built.
+4 | The bash command. --require-tasks makes the script stop if there is no task list.
+5 | The PowerShell version.
+6 | The Python version.
+19 | A bold label for the add-on check that runs before the building starts.
+54 | Step 1: run the script, and take the feature's folder and the list of documents from its answer. Use full paths. The end is a tip for text with an apostrophe in a shell command.
+56 | Step 2: look at the checklists, if there are any. They work as a gate before the building starts.
+57 | Read the ticks, tell you how it stands and ask if needed. Never tick or change anything. "Read-only gate" means it may look and stop, and nothing more. || The agent could tick the open boxes itself to get past its own check.
+58 | Two kinds of lists: requirements.md comes from specify and clarify. The others belong to the person who reviews.
+59 | A tick means that the requirement is written well. It does not mean that something was built.
+60 | Go through every file in that folder.
+61 | Count three things for each list.
+62 | All boxes, ticked or not.
+63 | The ticked ones. A small x and a capital X are both fine.
+64 | The empty ones.
+65 | Show the result as a table.
+68 | The column names of the table.
+69 | The line that makes it a table. Without it you would see loose bars.
+70 | A sample row: everything ticked, so it passes.
+71 | A sample row: three boxes are empty, so it fails.
+72 | Another sample row that passes.
+75 | Now the result for all lists together.
+76 | It passes only if there is no empty box anywhere.
+77 | One empty box is enough to fail.
+79 | What to do when a box is empty.
+80 | Show the table first, so you know what you are deciding about.
+81 | Stop and ask this exact question. "STOP" in capitals means: do nothing more until there is an answer. || The agent would start changing your code with open questions still on the table.
+82 | Wait for you. Do not guess the answer.
+83 | A no, wait or stop ends it here.
+84 | A yes lets it go on. You are allowed to skip the gate, but you have to say so.
+86 | What to do when every box is ticked.
+87 | Show the table as proof.
+88 | Go on without asking.
+90 | Step 3: read everything it needs in order to build.
+91 | The task list must be there. It is the work plan.
+92 | The plan must be there, for the tools and the folders.
+93 | Read the data model if it exists.
+94 | Read the contracts if they exist.
+95 | Read the research if it exists, to know why things were chosen.
+96 | Read the project's rules if they exist.
+97 | Read the quick start guide if it exists.
+99 | Step 4: check the project's basic setup.
+100 | Make or check the ignore files. An ignore file tells a tool which files to leave alone. || Things such as passwords in a .env file or thousands of downloaded files could end up in git.
+102 | How to find out which ignore files are needed.
+103 | Run the command below. If it works, the project uses git and needs a .gitignore. "Succeeds" means the command ends without an error.
+105 | Opens a code block with a shell command. "sh" is the shell. This block is meant to be run, not printed.
+106 | Asks git where its own folder is. In a project without git it fails. The part 2>/dev/null hides the error message. In PowerShell that part is written 2>$null.
+109 | Uses Docker? Then check .dockerignore. The * stands for any ending.
+110 | Has an older ESLint setup? Then check .eslintignore. ESLint is a tool that checks JavaScript code.
+111 | Has a newer ESLint setup? That one keeps its ignore list inside the setup file, so check it there.
+112 | Uses Prettier, which tidies up code? Then check .prettierignore.
+113 | Is it a package that you publish to npm? Then check .npmignore.
+114 | Uses Terraform, which sets up servers from text files? Then check .terraformignore.
+115 | Uses Helm, which installs things on Kubernetes? Then check .helmignore.
+117 | File is there: only add what is really missing. || Your own lines in it would be lost.
+118 | File is not there: make it with the full list for this technology.
+120 | The lists of what to ignore, by language. Most entries are files that a tool makes and can make again.
+121 | For JavaScript: downloaded packages, built files, logs and .env files, which often hold passwords.
+122 | For Python: compiled files, virtual environments and built packages.
+123 | For Java: compiled files and what the build tools make.
+124 | For C# and .NET: built files and personal settings of the editor.
+125 | For Go: programs, test programs and copied libraries.
+126 | For Ruby: installed gems, logs and temporary files.
+127 | For PHP: installed libraries, logs, caches and .env files.
+128 | For Rust: built files, backups, editor settings, logs and .env files.
+129 | For Kotlin: built files, editor settings, logs and .env files.
+130 | For C++: built files, libraries, programs, editor settings, logs and .env files.
+131 | For C: the same as C++, plus leftovers of its setup tools.
+132 | For Swift: built files and downloaded packages.
+133 | For R: the session's history and saved data, and installed packages.
+134 | For every project: files that Mac, Windows and editors leave behind.
+136 | The lists by tool and not by language.
+137 | For Docker: what should not end up in the image. .env matters most, because an image is often shared.
+138 | For ESLint: built files and squeezed code that nobody wrote by hand.
+139 | For Prettier: built files and lock files, which should stay exactly as they are.
+140 | For Terraform: its state files and variable files, which can hold passwords.
+141 | For Kubernetes: secrets, keys and certificates. None of these belong in git.
+143 | Step 5: read the task list properly and take four things from it.
+144 | The phases.
+145 | What has to wait for what.
+146 | For each task: its number, what to do, which files, and whether it has a [P].
+147 | The order.
+149 | Step 6: do the work, following these rules.
+150 | Finish a phase before you start the next. || Later work would be built on parts that are not there yet.
+151 | Do things in order. Only tasks marked [P] may go together.
+152 | If there are test tasks, do them before the code they test. "TDD" means test first.
+153 | Two tasks that touch the same file go one after the other, even if they are marked [P]. || One would overwrite the other's work.
+154 | Stop for a moment after each phase and check that it works.
+156 | Step 7: the order inside the work.
+157 | First the folders, the packages and the settings.
+158 | Then the tests, if there are any.
+159 | Then the main code. "CLI" means commands you type, and an "endpoint" is an address of an API.
+160 | Then connect it with the database and other services. "Middleware" is code that sits in between, such as a sign-in check.
+161 | Last: small tests, speed and documents.
+163 | Step 8: how to report and what to do when something fails.
+164 | Tell you after each task.
+165 | Stop if a task fails that others wait for. || The agent would go on building on something broken.
+166 | With tasks side by side, let the good ones go on and report the bad ones.
+167 | Say what went wrong and where, so you can find the cause.
+168 | If it cannot go on, say what you could do.
+169 | Tick the task off in tasks.md as soon as it is done. That is the only record of progress. || If the work stops halfway, the next run cannot tell what is finished and starts again.
+171 | Step 9: check the result as a whole.
+172 | Is every needed task done?
+173 | Does it do what the spec asked?
+174 | Do the tests pass, and is enough of the code tested? "Coverage" is how much of the code the tests reach.
+175 | Was it built the way the plan says?
+177 | This only works with a complete task list. If it is not complete, make it again with the tasks skill first.
+215 | Tell you how it ended and what was done.
+219 | Done means every task has its tick.
+220 | Done means the result was held against the spec, the plan and the tests.
+222 | Done means you have had the summary.

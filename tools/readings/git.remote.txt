@@ -1,0 +1,22 @@
+2 | Tells the agent what it does: find out where the project lives on the web.
+5 | The title.
+7 | The job: get the web address of the repository, so that other skills can, for example, make issues there.
+11 | Ask git if this folder is in a project it knows. 2>/dev/null hides the error message.
+12 | No git: warn, and give back nothing.
+14 | The exact warning to print.
+19 | Run the command below.
+21 | Opens a code block with a command to run. "bash" is the shell.
+22 | Asks git for the address called origin, which is the usual name for the main copy on the web.
+27 | Take the address apart and find three things.
+29 | Who owns it. The sample shows which part of the address that is.
+30 | What it is called.
+31 | Whether it is on GitHub at all.
+33 | The address can be written in two ways.
+34 | The way that starts with https.
+35 | The way that starts with git@, which uses a key in place of a password.
+37 | GitHub shows this line as a red warning box. For the agent it is only strong wording. The > marks a quote.
+38 | Say that it is on GitHub only if the address really says github.com. || Another skill could make issues in the wrong place.
+39 | If the address looks different, do not guess.
+43 | What to do when there is no git, or no address.
+44 | Give back nothing.
+45 | Do not call it an error, because the other skills can go on without it.

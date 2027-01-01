@@ -1,0 +1,30 @@
+2 | Tells the agent what it does: start git in a project that has none, and make the first commit.
+5 | The title.
+7 | The job. It does nothing if git is there already.
+11 | Run one of the two scripts from the project's top folder.
+13 | The command on Mac and Linux.
+14 | The command on Windows.
+16 | If the script files are missing, use the plain git commands below. A "fallback" is the second best way.
+17 | Three commands for Mac and Linux. && means go on only if the one before it worked.
+18 | The same for Windows. Here ; goes on in any case, even if the one before it failed.
+20 | You do not have to check these things yourself. The script does.
+21 | No git installed: skip.
+22 | Git is there already: skip.
+23 | Otherwise: start git, add all files and commit.
+25 | A heading for changing it to your own taste.
+27 | You may replace the script with your own. Below are ideas for what it could do.
+28 | Your own list of files to ignore.
+29 | The name of the first branch, such as main.
+30 | Git LFS, which stores very large files.
+31 | Git's own hooks, which are small programs that run at each commit. They are not the same as Spec Kit hooks.
+32 | Signing each commit, so others can see that it is really yours.
+33 | Git Flow, a fixed way of using branches.
+37 | What you see when it worked.
+38 | This exact line.
+42 | What to do when git is not installed.
+43 | Tell you.
+44 | Skip this step.
+45 | The rest of Spec Kit also works without git.
+47 | What to do when git is there and one of the commands fails.
+48 | Show you the error.
+49 | Stop here. || Half a repository would be left behind, and later skills would trip over it.

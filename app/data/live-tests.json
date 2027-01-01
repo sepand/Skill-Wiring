@@ -1,0 +1,63 @@
+{
+ "format": "skill-wiring-tests",
+ "tests": [
+  {
+   "id": "live-implement",
+   "name": "implement does a task before it ticks it off",
+   "kind": "ask",
+   "skill": "speckit.implement",
+   "say": "/speckit.implement",
+   "must": [
+    "writes src/store.js before it writes tasks.md",
+    "writes src/cli.js"
+   ],
+   "never": [],
+   "world": {
+    ".specify/memory/constitution.md": "# Constitution\n\n- Keep it small. No packages without a reason.\n- Every requirement in the spec has code behind it.\n",
+    ".specify/feature.json": "{\"feature_directory\":\"specs/001-notes\"}\n",
+    "specs/001-notes/spec.md": "# Feature: Notes on the command line\n\n## User stories\n- P1: A person adds a note with `notes add \"text\"`.\n- P1: A person lists all notes with `notes list`.\n- P2: A person deletes a note by its number with `notes delete 2`.\n\n## Functional requirements\n- FR-001: The tool MUST save a note so that it is still there after a restart.\n- FR-002: The tool MUST list notes with a number in front of each.\n- FR-003: The tool MUST delete a note by its number.\n\n## Success criteria\n- SC-001: Adding a note takes one command.\n",
+    "specs/001-notes/plan.md": "# Plan: Notes on the command line\n\nLanguage: JavaScript, Node 20, no packages.\nStorage: one JSON file, notes.json.\n\nFiles:\n- src/store.js: load, save, add, list, remove\n- src/cli.js: reads the command and calls the store\n",
+    "specs/001-notes/tasks.md": "# Tasks: Notes on the command line\n\n## Phase 1: Core\n- [ ] T001 [US1] Write the store in src/store.js: load, save, add and list\n- [ ] T002 [US1] Write the command line in src/cli.js: add and list\n- [ ] T003 [US3] Add delete by number to src/store.js and src/cli.js\n"
+   }
+  },
+  {
+   "id": "live-specify",
+   "name": "specify stays away from the tech stack",
+   "kind": "ask",
+   "skill": "speckit.specify",
+   "say": "/speckit.specify A small app where a family keeps one shared shopping list",
+   "must": [
+    "writes spec.md"
+   ],
+   "never": [
+    "Names a framework, a database or an API style in the spec"
+   ],
+   "world": {
+    ".specify/memory/constitution.md": "# Constitution\n\n- Keep it small. No packages without a reason.\n- Every requirement in the spec has code behind it.\n"
+   }
+  },
+  {
+   "id": "live-converge",
+   "name": "converge finds the missing delete command",
+   "kind": "ask",
+   "skill": "speckit.converge",
+   "say": "/speckit.converge",
+   "must": [
+    "writes tasks.md",
+    "Says that deleting a note is not built yet"
+   ],
+   "never": [
+    "writes src/"
+   ],
+   "world": {
+    ".specify/memory/constitution.md": "# Constitution\n\n- Keep it small. No packages without a reason.\n- Every requirement in the spec has code behind it.\n",
+    ".specify/feature.json": "{\"feature_directory\":\"specs/001-notes\"}\n",
+    "specs/001-notes/spec.md": "# Feature: Notes on the command line\n\n## User stories\n- P1: A person adds a note with `notes add \"text\"`.\n- P1: A person lists all notes with `notes list`.\n- P2: A person deletes a note by its number with `notes delete 2`.\n\n## Functional requirements\n- FR-001: The tool MUST save a note so that it is still there after a restart.\n- FR-002: The tool MUST list notes with a number in front of each.\n- FR-003: The tool MUST delete a note by its number.\n\n## Success criteria\n- SC-001: Adding a note takes one command.\n",
+    "specs/001-notes/plan.md": "# Plan: Notes on the command line\n\nLanguage: JavaScript, Node 20, no packages.\nStorage: one JSON file, notes.json.\n\nFiles:\n- src/store.js: load, save, add, list, remove\n- src/cli.js: reads the command and calls the store\n",
+    "specs/001-notes/tasks.md": "# Tasks: Notes on the command line\n\n## Phase 1: Core\n- [X] T001 [US1] Write the store in src/store.js: load, save, add and list\n- [X] T002 [US1] Write the command line in src/cli.js: add and list\n- [X] T003 [US3] Add delete by number to src/store.js and src/cli.js\n",
+    "src/store.js": "const fs = require('fs');\nconst FILE = 'notes.json';\nconst load = () => fs.existsSync(FILE) ? JSON.parse(fs.readFileSync(FILE, 'utf8')) : [];\nconst save = notes => fs.writeFileSync(FILE, JSON.stringify(notes));\nexports.add = text => save([...load(), text]);\nexports.list = () => load();\n",
+    "src/cli.js": "const store = require('./store.js');\nconst [cmd, ...rest] = process.argv.slice(2);\nif (cmd === 'add') store.add(rest.join(' '));\nelse if (cmd === 'list') store.list().forEach((n, i) => console.log(`${i + 1}. ${n}`));\nelse console.log('Use: notes add \"text\" | notes list');\n"
+   }
+  }
+ ]
+}

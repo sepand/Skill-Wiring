@@ -1,0 +1,9 @@
+node skill-wiring.cjs model                        # what is set, and what this computer has
+node skill-wiring.cjs model use copilot            # an agent you already use, with its tools turned off
+node skill-wiring.cjs model use ollama --name qwen3
+node skill-wiring.cjs model use azure --url https://YOUR-RESOURCE.openai.azure.com/openai/v1 --name YOUR-DEPLOYMENT
+node skill-wiring.cjs model use custom --url https://llm.your-company.example/v1 --name MODEL --key-env COMPANY_LLM_KEY
+node skill-wiring.cjs model test                   # is it good enough, and does it resist a trick?
+node skill-wiring.cjs open .                       # this page, with your folder and your model
+node skill-wiring.cjs live .                       # the same agent does your tests, with practice tools
+node skill-wiring.cjs pr main --ask                # the opinion in the terminal, after the result

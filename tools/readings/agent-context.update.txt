@@ -1,0 +1,14 @@
+2 | Tells the agent what it does: it refreshes one marked part of the file that your coding agent reads at the start of every session, such as CLAUDE.md.
+5 | The title. It is for people who open the file.
+7 | The job: change only the part that Spec Kit owns in that file. The rest is yours.
+9 | A heading for how it works. The script does the work, and these lines explain what to expect.
+11 | The script first reads its own settings file. The three points below are what it finds there.
+14 | Which file to update.
+15 | A list, for projects with more than one such file. If the list has anything in it, it wins over the single name.
+16 | The two marker lines around the part that Spec Kit owns. They are HTML comments, so they do not show when the file is displayed. || Without the markers, the script cannot tell its own text from yours.
+18 | It then writes the part so that it points to your newest plan. If the part is not there yet, it is added.
+20 | No file named means nothing to do, and that counts as fine. Paths have to stay inside the project. The kinds listed here are refused, because they could make the script write somewhere else on your disk. || A bad setting could let it overwrite a file outside your project.
+22 | A heading for the command to run.
+24 | The command on Mac and Linux. Square brackets mean you may leave that part out.
+25 | The command on Windows.
+27 | If you give no path, it takes the plan that was changed last. The ** means "in any folder below".

@@ -1,0 +1,42 @@
+2 | Tells the agent what it does: make a new branch for a feature, with a number in front.
+5 | The title.
+7 | The job: make the branch and go to it. The folder and the spec are made by the specify skill. || Both skills would make a folder, and they might give it two different names.
+17 | A heading for how to choose the name yourself.
+19 | If you gave an exact branch name, hand it to the script as a setting called GIT_BRANCH_NAME. The three points below say what happens then.
+20 | The name is used as it is, with nothing added.
+21 | The other options about names are ignored.
+22 | The number is taken from your name if the last part starts with one. Otherwise the whole name is used in its place.
+26 | Ask git if this folder is in a project it knows. 2>/dev/null hides the error message.
+27 | No git: warn you, and make no branch.
+29 | A heading for how branches are numbered.
+31 | Look in the places below, from top to bottom. The first one that has an answer decides.
+33 | First: the git add-on's own settings.
+34 | Second: the general setting of the project.
+35 | Third: the old name of that setting. "Backward compatibility" means that older projects keep working.
+36 | Otherwise: count up, 001, 002, 003.
+38 | A heading for the shape of the name.
+40 | You can set your own shape. If you do not, it is number, dash, short name. In your own shape the number has to come before the name, and the last part has to start with it, because other skills find the feature by that number. The four words below are swapped by the script.
+42 | {author} becomes your name from git, made safe for a branch name. "Sanitized" means that odd characters are taken out.
+43 | {app} becomes the name of the project's folder.
+44 | {number} becomes the number or the time.
+45 | {slug} becomes the short name. A "slug" is a name made of small letters, digits and dashes.
+47 | Useful when several apps live in one repository, which is called a monorepo. The sample shows what comes out.
+49 | A shorter setting for when you only want something in front.
+53 | Make a short name for the branch, in the same way as the specify skill does.
+58 | Run one of the four commands below.
+60 | Mac and Linux, with a counting number. --json asks for a structured answer. The two texts in quotes are blanks to fill.
+61 | Mac and Linux, with date and time in place of a number.
+62 | Windows, with a counting number.
+63 | Windows, with date and time.
+66 | Do not choose the number yourself. The script looks at what exists and takes the next one. || Two branches could end up with the same number.
+67 | Always ask for JSON, so that the values can be read out safely.
+68 | Run it once for each feature. || Every run makes another branch with the next number.
+69 | The two values in the answer.
+70 | Do not fill in the shape of the name by hand. The script does it the same way every time.
+74 | What to do when there is no git.
+75 | Make no branch, and show this exact warning.
+76 | The script still gives back a name and a number, so that the skill that called it can go on.
+78 | A heading for what comes back.
+80 | Introduces the two values.
+81 | The name of the branch, with three samples.
+82 | The number or time that was used.

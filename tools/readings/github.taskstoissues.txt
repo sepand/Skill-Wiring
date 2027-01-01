@@ -1,0 +1,17 @@
+2 | Tells the agent what it does: turn each line of the task list into an issue on GitHub.
+3 | The two tools this skill needs: one reads issues and one writes them. They come from GitHub's MCP server, which is a program that gives an agent tools. Some agents use this line to limit the skill to these tools. Most agents do not know "tools" in a skill and ignore it. In a skill the name is allowed-tools.
+5 | The bash command. It finds the task list.
+6 | The PowerShell version.
+7 | The Python version.
+20 | A bold label for the add-on check that runs before any issue is made.
+55 | Run the script and take three values from its answer. The end is a tip for text with an apostrophe in a shell command. In this list every line starts with 1. That is allowed: when it is displayed, the numbers count up.
+56 | Read the project's rules if they are there.
+57 | From that answer, take the path of the task list.
+58 | Find out the web address of the project.
+65 | Go on only if the address is on GitHub. The capitals make it a stop sign. || The next steps write on a public site, so a wrong address matters.
+67 | First look which tasks have an issue already, so that nothing is made twice. "Deduplication" means removing doubles. The long part explains how: ask for open and closed issues, 100 at a time, and look for a task number in each title. \bT\d{3,}\b is a pattern that means "a T with three or more digits, standing alone". Stop as soon as every number is found. || Each run would make all the issues again.
+68 | Make one issue for each task that is left. Take off the box and the marks, and write the title as the number, a colon and the text. The fixed shape is what lets the step above find it next time.
+69 | Leave out tasks that have an issue, and tell you which.
+70 | The same thing said the other way round.
+73 | The hardest limit in the file: never make an issue in another project. || Issues on GitHub can be seen by others, and mail goes out to people right away. It is hard to take back.
+77 | A bold label for the add-on check that runs after the issues are made.

@@ -1,0 +1,17 @@
+node skill-wiring.cjs health .             # every part: what holds, what is broken, what nobody checked
+node skill-wiring.cjs test . --write       # write a first set of test cases, once
+node skill-wiring.cjs test .               # pass or fail
+node skill-wiring.cjs test . --break arena # make small mistakes in a copy of one skill, and see who notices
+node skill-wiring.cjs live .               # run the behavior tests in your own agent, with practice tools. Asks before it starts
+node skill-wiring.cjs live . --against ../before                  # both versions of your skills, side by side
+node skill-wiring.cjs words . arena        # what the author's own phrases mean
+node skill-wiring.cjs check .              # does every pointer hold?
+node skill-wiring.cjs pr main              # what do my changes break?
+node skill-wiring.cjs pr https://github.com/owner/repo/pull/12     # what does a pull request add, remove and break?
+node skill-wiring.cjs pr 12 --page change.json                     # the same from inside a clone, saved for this page
+node skill-wiring.cjs controls .          # hooks, permissions, tool servers, plugins, scripts
+node skill-wiring.cjs open .              # this page on your computer, with your folder and your model
+node skill-wiring.cjs diff before after    # two folders, or two versions of a file
+node skill-wiring.cjs agents .             # what works in every agent?
+node skill-wiring.cjs blanks .             # who fills in the blanks?
+node skill-wiring.cjs lines . --json       # lines that have no reading yet
